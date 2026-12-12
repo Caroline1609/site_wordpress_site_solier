@@ -1,0 +1,39 @@
+
+name: site_solier
+
+volumes:
+  db_data_solier:
+
+services:
+  solier_db:
+    container_name: site_solier-db
+    image: mariadb:11.8
+    command: '--default-authentication-plugin=mysql_native_password'
+    volumes:
+      - db_data_solier:/var/lib/mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: db_wordpress_solier
+      MYSQL_USER: username
+      MYSQL_PASSWORD: password
+    ports:
+      - "3307:3306"
+
+  solier_wordpress:
+    container_name: site_solier-web
+    image: wordpress:7.1.5-php8.4-apache
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    depends_on:
+      - solier_db
+    environment:
+      WORDPRESS_DB_HOST: solier_db
+      WORDPRESS_DB_NAME: db_wordpress_solier
+      WORDPRESS_DB_USER: username
+      WORDPRESS_DB_PASSWORD: password
+    working_dir: /var/www/html
+    volumes:
+      - ./app:/var/www/html
+      - ./php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro
