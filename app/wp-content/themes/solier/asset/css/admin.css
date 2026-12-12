@@ -1,0 +1,40 @@
+/* ==========================================================================
+   FEUILLE DE STYLE DE L'ADMINISTRATION
+   Chargée uniquement sur l'écran de modification d'une page.
+   (Le style visible par les visiteurs est dans style.css)
+   Tout est en flexbox (pas de grid).
+   ========================================================================== */
+
+/* --- Champ "image" : aperçu + boutons --- */
+.solier-image {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem;
+	margin-top: .25rem;
+}
+
+/* L'aperçu prend toute la ligne, les boutons passent en dessous */
+.solier-image-apercu {
+	flex: 0 0 100%;
+}
+
+.solier-image-apercu:empty {
+	display: none;   /* pas d'image choisie : on ne réserve pas de place */
+}
+
+.solier-image-apercu img {
+	display: block;
+	max-width: 150px;
+	height: auto;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+/* --- Responsive : sur petit écran, les boutons passent l'un sous l'autre --- */
+@media (max-width: 600px) {
+	.solier-image .button {
+		flex: 1 1 100%;
+		text-align: center;
+	}
+}

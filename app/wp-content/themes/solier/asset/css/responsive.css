@@ -1,0 +1,67 @@
+/* ==========================================================================
+   RESPONSIVE (adaptation aux écrans étroits : tablette et téléphone)
+   Chargé après style.css : ces règles remplacent celles de style.css
+   quand l'écran est étroit.
+   Tout est en flexbox (pas de grid).
+   ========================================================================== */
+
+/* --- Tablette (900 px et moins) : 2 cartes par ligne --- */
+@media (max-width: 900px) {
+	.accueil section { padding-block: 3.5rem; }
+	.carte { flex-basis: calc((100% - 1.5rem) / 2); }
+	.presentation-grille { gap: 2rem; }
+}
+
+/* --- Téléphone (600 px et moins) --- */
+@media (max-width: 600px) {
+	/* En-tête */
+	.contenu-entete {
+		gap: .5rem;
+		padding: .8rem 1rem;
+	}
+
+	.logo img {
+		max-height: 48px;
+	}
+
+	.navigation-site {
+		padding: .4rem .5rem;
+	}
+
+	/* Menu principal */
+	.primary-menu {
+		flex-direction: column;
+		gap: .15rem;
+	}
+
+	.navigation-site a {
+		padding: .7rem 1rem;
+		text-align: center;
+	}
+
+	.navigation-site .sub-menu {
+		position: static;
+		display: block;
+		min-width: 0;
+		padding: 0 0 .25rem;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.navigation-site .sub-menu a {
+		color: #fff;
+		font-size: .95rem;
+		font-weight: 400;
+	}
+
+	/* Page d'accueil */
+	.conteneur { padding-inline: 1rem; }
+	.accueil section { padding-block: 2.5rem; }
+	.hero { min-height: 26rem; }
+	.boutons .bouton { flex: 1 1 100%; text-align: center; }   /* boutons pleine largeur */
+	.section-entete { align-items: flex-start; margin-bottom: 1.5rem; }
+	.carte { flex-basis: 100%; }                               /* 1 carte par ligne */
+	.cta { padding: 1.75rem 1.25rem; }
+}

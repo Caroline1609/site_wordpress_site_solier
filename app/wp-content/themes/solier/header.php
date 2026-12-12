@@ -1,54 +1,68 @@
-<?php
-?>
-<!doctype html>
+<!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php wp_head(); ?>
+    <meta charset="<?php bloginfo('charset'); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
-<?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#main-content"><?php esc_html_e( 'Aller au contenu', 'solier' ); ?></a>
+    <?php wp_body_open(); ?>
 
-<header class="site-header">
-	<div class="container header-inner">
-		<div class="site-branding">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<div>
-					<?php if ( is_front_page() && is_home() ) : ?>
-						<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
-					<?php else : ?>
-						<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
-					<?php endif; ?>
-					<?php
-					$solier_description = get_bloginfo( 'description', 'display' );
-					if ( $solier_description ) :
-						?>
-						<p class="site-description"><?php echo esc_html( $solier_description ); ?></p>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-		</div>
+    <header class="entete-site">
+        <div class="contenu-entete">
+            <div class="logo">
+                <?php if (has_custom_logo()) : ?>
+                    <?php the_custom_logo(); ?>
+                <?php else : ?>
+                    <img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo_temporairement.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                <?php endif; ?>
+            </div>
 
-		<button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false">
-			<span class="screen-reader-text"><?php esc_html_e( 'Ouvrir le menu', 'solier' ); ?></span>
-			<span class="menu-toggle-bar" aria-hidden="true"></span>
-			<span class="menu-toggle-bar" aria-hidden="true"></span>
-			<span class="menu-toggle-bar" aria-hidden="true"></span>
-		</button>
+            <div class="site-title">
+                <h1 class="titre-site">
+                    <a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
+                        <?php bloginfo('name'); ?>
+                    </a>
+                </h1>
+                <p class="description-site"><?php bloginfo('description'); ?></p>
+            </div>
+        </div>
 
-		<nav class="main-navigation" aria-label="<?php esc_attr_e( 'Navigation principale', 'solier' ); ?>">
-			<?php
-			wp_nav_menu( array(
-				'theme_location' => 'primary',
-				'menu_id'        => 'primary-menu',
-				'container'      => false,
-				'fallback_cb'    => false,
-			) );
-			?>
-		</nav>
-	</div>
-</header>
+        <nav class="navigation-site navigation-principale" aria-label="<?php esc_attr_e('Navigation principale', 'solier'); ?>">
+            <?php
+            wp_nav_menu(array(
+                'theme_location'  => 'primary',
+                'menu_id'         => 'primary-menu',
+                'menu_class'      => 'primary-menu',
+                'container'       => 'div',
+                'container_class' => 'conteneur-menu',
+                'fallback_cb'     => 'wp_page_menu',
+                'depth'           => 2,
+            ));
+            ?>
+        </nav>
+
+        <div class="accessibility-toolbar">
+            <button type="button" class="acces-ouvrir" aria-expanded="false" aria-controls="panneau-acces" aria-label="<?php esc_attr_e('Options d’accessibilité', 'solier'); ?>">♿</button>
+
+            <div id="panneau-acces" class="accessibility-controls" role="group" aria-label="<?php esc_attr_e('Options d’accessibilité', 'solier'); ?>" hidden>
+                <div class="accessibility-group">
+                    <span class="label-toolbar"><?php esc_html_e('TAILLE DU TEXTE', 'solier'); ?></span>
+                    <button type="button" class="toolbar-btn text-size-decrease" aria-label="<?php esc_attr_e('Réduire la taille du texte', 'solier'); ?>">-</button>
+                    <button type="button" class="toolbar-btn text-size-increase" aria-label="<?php esc_attr_e('Augmenter la taille du texte', 'solier'); ?>">+</button>
+                </div>
+
+                <div class="accessibility-group">
+                    <button type="button" class="toolbar-btn dyslexic-toggle" aria-pressed="false"><?php esc_html_e('POLICE DYSLEXIQUE', 'solier'); ?></button>
+                </div>
+
+                <div class="accessibility-group">
+                    <button type="button" class="toolbar-btn theme-toggle" aria-pressed="false"><?php esc_html_e('MODE SOMBRE/CLAIR', 'solier'); ?></button>
+                </div>
+
+                <div class="accessibility-group">
+                    <button type="button" class="toolbar-btn reset"><?php esc_html_e('RESET', 'solier'); ?></button>
+                </div>
+            </div>
+        </div>
+    </header>
