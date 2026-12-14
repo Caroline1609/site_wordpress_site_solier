@@ -12,8 +12,9 @@ function solier_setup() {
     add_theme_support('custom-logo');
 
     register_nav_menus(array(
-        'primary' => __('Navigation principale', 'solier'),
-        'footer'  => __('Navigation du pied de page', 'solier'),
+        'primary'  => __('Menu du haut (Accueil, Contact...)', 'solier'),
+        'services' => __('Menu des prestations', 'solier'),
+        'footer'   => __('Navigation du pied de page', 'solier'),
     ));
 }
 add_action('after_setup_theme', 'solier_setup');

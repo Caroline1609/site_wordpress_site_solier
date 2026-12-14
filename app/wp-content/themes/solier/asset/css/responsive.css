@@ -10,50 +10,44 @@
 	.accueil section { padding-block: 3.5rem; }
 	.carte { flex-basis: calc((100% - 1.5rem) / 2); }
 	.presentation-grille { gap: 2rem; }
+
+	/* En-tête : logo en haut, menu des prestations en dessous */
+	.contenu-entete { flex-wrap: wrap; justify-content: center; }
+	.navigation-services { flex-basis: 100%; }
+	.navigation-services .menu { justify-content: center; }
+}
 }
 
 /* --- Téléphone (600 px et moins) --- */
 @media (max-width: 600px) {
 	/* En-tête */
+	.barre-haut-contenu {
+		flex-direction: column;
+		gap: .4rem;
+	}
+
 	.contenu-entete {
 		gap: .5rem;
 		padding: .8rem 1rem;
 	}
 
-	.logo img {
-		max-height: 48px;
-	}
+	.logo img { max-height: 56px; }
 
-	.navigation-site {
-		padding: .4rem .5rem;
-	}
+	/* Menus : liens les uns sous les autres, sous-menus toujours visibles */
+	.menu { flex-direction: column; }
+	.menu a { text-align: center; }
 
-	/* Menu principal */
-	.primary-menu {
-		flex-direction: column;
-		gap: .15rem;
-	}
-
-	.navigation-site a {
-		padding: .7rem 1rem;
-		text-align: center;
-	}
-
-	.navigation-site .sub-menu {
+	.menu .sub-menu {
 		position: static;
 		display: block;
 		min-width: 0;
 		padding: 0 0 .25rem;
-		border: 0;
-		border-radius: 0;
-		background: transparent;
+		border-top: 0;
 		box-shadow: none;
 	}
 
-	.navigation-site .sub-menu a {
-		color: #fff;
+	.menu .sub-menu a {
 		font-size: .95rem;
-		font-weight: 400;
 	}
 
 	/* Page d'accueil */

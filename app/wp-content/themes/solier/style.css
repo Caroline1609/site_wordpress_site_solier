@@ -32,6 +32,7 @@ Version: 1.0.0
 	--fond-doux: #f4f4f4;         /* fond de la section "présentation" */
 	--bordure: #e2e2e2;           /* traits fins */
 	--focus: #e6a700;             /* contour au clavier (accessibilité) */
+	--accent: #e6a700;            /* ligne de couleur sous le header, soulignement des liens */
 }
 
 
@@ -53,6 +54,7 @@ Version: 1.0.0
 .entete-site {
 	color: var(--couleur-texte);
 	background: #fff;
+	border-bottom: 4px solid var(--accent);
 	box-shadow: 0 2px 12px #0000001a;
 }
 
@@ -68,102 +70,136 @@ Version: 1.0.0
 	cursor: pointer;
 }
 
-/* --- Bandeau du haut : logo à gauche, titre à droite --- */
+/* --- Barre fine du haut : fond sombre, pages à gauche, téléphone à droite --- */
+.barre-haut {
+	color: #fff;
+	background: var(--couleur-principale);
+}
+
+.barre-haut-contenu {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	max-width: 1160px;
+	margin: auto;
+	padding: .35rem 1.5rem;
+	font-size: .9rem;
+}
+
+.telephone {
+	padding: .2rem .9rem;
+	border: 1px solid var(--accent);
+	border-radius: 2rem;           /* bords arrondis en forme de pilule */
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .2s ease, color .2s ease;
+}
+
+.telephone:hover {
+	color: var(--couleur-principale);
+	background: var(--accent);
+}
+
+/* --- Bandeau principal : logo à gauche, prestations à droite --- */
 .contenu-entete {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	justify-content: space-between;
+	gap: 1.5rem;
 	max-width: 1160px;
 	margin: auto;
 	padding: 1rem 1.5rem;
 }
 
-.logo { flex: 0 0 auto; }       /* le logo garde sa taille, collé à gauche */
-.site-title { flex: 1; }        /* le titre prend tout l'espace restant */
+.logo { flex: 0 0 auto; }       /* le logo garde sa taille */
 
 .logo img {
 	display: block;
 	width: auto;
 	max-width: 100%;
-	max-height: 76px;
+	max-height: 70px;
 }
 
-.titre-site { font-size: clamp(1.4rem, 3vw, 2rem); }
-.titre-site a { color: inherit; text-decoration: none; }
-.description-site { margin-top: .35rem; color: var(--couleur-douce); }
-
-/* --- Menu principal --- */
-.navigation-site {
-	padding: .5rem 1rem;
-	border-top: 1px solid var(--bordure);
-	background: var(--couleur-principale);
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.texte-cache {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
-.conteneur-menu {
-	max-width: 1160px;
-	margin: auto;
-}
-
-.primary-menu {
+/* --- Menus (les deux utilisent la classe "menu") --- */
+.menu {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: center;
 	gap: .25rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.primary-menu li {
-	position: relative;
-}
+.menu li { position: relative; }
 
-.navigation-site a {
+.menu a {
 	display: block;
-	padding: .75rem 1rem;
-	border-radius: .35rem;
-	color: #fff;
-	font-weight: 600;
+	padding: .6rem .9rem;
+	color: var(--couleur-texte);
 	text-decoration: none;
-	transition: background-color .2s ease, color .2s ease;
+	/* trait de couleur sous le lien : invisible, il grandit au survol */
+	background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 3px;
+	transition: background-size .25s ease;
 }
 
-.navigation-site a:hover,
-.navigation-site .current-menu-item > a,
-.navigation-site .current-menu-ancestor > a {
-	color: var(--couleur-principale);
-	background: #fff;
+.menu a:hover,
+.menu .current-menu-item > a {
+	background-size: 100% 3px;
 }
 
-.navigation-site .sub-menu {
+/* Les liens de la barre du haut sont blancs et plus petits */
+.barre-haut .menu a {
+	padding: .25rem .75rem;
+	color: #fff;
+}
+
+/* Petite flèche (chevron) après les liens qui ont un sous-menu */
+.menu-item-has-children > a::after {
+	content: "";
+	display: inline-block;
+	width: .4em;
+	height: .4em;
+	margin-left: .5rem;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-.15em) rotate(45deg);
+}
+
+/* Sous-menu déroulant */
+.menu .sub-menu {
 	position: absolute;
 	top: 100%;
 	left: 0;
 	z-index: 10;
 	display: none;
-	min-width: 12rem;
+	min-width: 13rem;
 	margin: 0;
 	padding: .35rem;
-	border: 1px solid var(--bordure);
-	border-radius: .35rem;
+	border-top: 3px solid var(--accent);
 	background: #fff;
-	box-shadow: 0 4px 12px #0000001a;
+	box-shadow: 0 6px 16px #0003;
 	list-style: none;
 }
 
-.navigation-site li:hover > .sub-menu,
-.navigation-site li:focus-within > .sub-menu {
+.menu li:hover > .sub-menu,
+.menu li:focus-within > .sub-menu {
 	display: block;
 }
 
-.navigation-site .sub-menu a {
-	color: var(--couleur-texte);
-}
-
-.navigation-site .sub-menu a:hover,
-.navigation-site .sub-menu .current-menu-item > a {
-	color: #fff;
-	background: var(--couleur-principale);
+.menu .sub-menu a:hover {
+	background-color: var(--fond-doux);
 }
 
 /* --- Barre d'accessibilité : bouton flottant + panneau --- */
