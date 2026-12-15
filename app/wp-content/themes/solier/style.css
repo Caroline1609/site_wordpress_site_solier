@@ -5,31 +5,11 @@ Description: Thème personnalisé
 Version: 1.0.0
 */
 
-/* ==========================================================================
-   FEUILLE DE STYLE DU SITE (partie visible par les visiteurs)
-   La partie administration est dans asset/css/admin.css
-
-   SOMMAIRE
-   1. Charte graphique (couleurs)
-   2. Base
-   3. En-tête : bandeau, menu, barre d'accessibilité
-   4. Page d'accueil : bandeau, prestations, présentation, appel à l'action
-
-   Le responsive (tablette et téléphone) est dans asset/css/responsive.css
-   Tout est en flexbox (pas de grid).
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. CHARTE GRAPHIQUE
-   Les couleurs sont toutes ici : pour changer l'allure du site,
-   modifie seulement ces variables.
-   ========================================================================== */
 :root {
-	--couleur-principale: #222;   /* fonds sombres : bandeau d'accueil, bloc du bas, bouton ♿ */
+	--couleur-principale: #222;   /* fonds sombres et bouton ♿ */
 	--couleur-texte: #222;        /* texte courant */
 	--couleur-douce: #666;        /* textes secondaires */
-	--fond-doux: #f4f4f4;         /* fond de la section "présentation" */
+	--fond-doux: #f4f4f4;         /* fonds clairs */
 	--bordure: #e2e2e2;           /* traits fins */
 	--focus: #e6a700;             /* contour au clavier (accessibilité) */
 	--accent: #e6a700;            /* ligne de couleur sous le header, soulignement des liens */
@@ -70,39 +50,7 @@ Version: 1.0.0
 	cursor: pointer;
 }
 
-/* --- Barre fine du haut : fond sombre, pages à gauche, téléphone à droite --- */
-.barre-haut {
-	color: #fff;
-	background: var(--couleur-principale);
-}
-
-.barre-haut-contenu {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1rem;
-	max-width: 1160px;
-	margin: auto;
-	padding: .35rem 1.5rem;
-	font-size: .9rem;
-}
-
-.telephone {
-	padding: .2rem .9rem;
-	border: 1px solid var(--accent);
-	border-radius: 2rem;           /* bords arrondis en forme de pilule */
-	color: #fff;
-	font-weight: 700;
-	text-decoration: none;
-	transition: background-color .2s ease, color .2s ease;
-}
-
-.telephone:hover {
-	color: var(--couleur-principale);
-	background: var(--accent);
-}
-
-/* --- Bandeau principal : logo à gauche, prestations à droite --- */
+/* --- Bandeau principal : logo à gauche, menus au milieu, bouton à droite --- */
 .contenu-entete {
 	display: flex;
 	align-items: center;
@@ -119,7 +67,62 @@ Version: 1.0.0
 	display: block;
 	width: auto;
 	max-width: 100%;
-	max-height: 70px;
+	max-height: 82px;
+}
+
+/* Milieu : les deux menus empilés et centrés (il prend toute la place libre) */
+.menus-entete {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .25rem;
+}
+
+.menus-entete .menu { justify-content: center; }
+
+/* Le menu du dessus (Accueil, Contact...) est plus petit et plus discret */
+.navigation-pages .menu a {
+	padding: .25rem .75rem;
+	font-size: 1rem;
+	color: var(--couleur-douce);
+}
+
+/* Droite : bouton rendez-vous, avec le téléphone en dessous */
+.actions-entete {
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .4rem;
+}
+
+.bouton-rdv {
+	padding: .8rem 1.4rem;
+	border: 2px solid var(--couleur-principale);
+	border-radius: .4rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.bouton-rdv:hover {
+	border-color: var(--accent);
+	color: var(--couleur-principale);
+	background: var(--accent);
+}
+
+.telephone {
+	color: var(--couleur-douce);
+	font-size: .85rem;
+	text-decoration: none;
+}
+
+.telephone:hover {
+	color: var(--couleur-texte);
+	text-decoration: underline;
 }
 
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
@@ -157,12 +160,6 @@ Version: 1.0.0
 .menu a:hover,
 .menu .current-menu-item > a {
 	background-size: 100% 3px;
-}
-
-/* Les liens de la barre du haut sont blancs et plus petits */
-.barre-haut .menu a {
-	padding: .25rem .75rem;
-	color: #fff;
 }
 
 /* Petite flèche (chevron) après les liens qui ont un sous-menu */
@@ -262,187 +259,554 @@ Version: 1.0.0
 
 
 /* ==========================================================================
-   4. PAGE D'ACCUEIL (modèle front-page.php)
+   4. PAGE CONTACT (template-contact.php)
    ========================================================================== */
-.accueil {
-	color: var(--couleur-texte);
+
+/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
+.contact-bandeau {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 220px;
+	padding: 2rem 1.5rem;
+	background: var(--bordure) center / cover no-repeat;
 }
 
-/* Boîte centrée qui limite la largeur du contenu (même largeur que l'en-tête) */
-.conteneur {
+/* Cadre blanc semi-transparent : le texte reste lisible sur une image */
+.contact-bandeau-texte {
+	max-width: 640px;
+	padding: 1.5rem 2rem;
+	text-align: center;
+	background: #ffffffd9;
+}
+
+.contact-bandeau h1 {
+	display: inline-block;
+	margin: 0 0 1rem;
+	padding: .6rem 1rem;
+	border-top: 1px solid var(--couleur-principale);
+	border-bottom: 1px solid var(--couleur-principale);
+	font-size: 1.8rem;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.contact-bandeau p {
+	margin: 0;
+	color: var(--couleur-douce);
+}
+
+/* --- Corps : colonne de cartes à gauche, formulaire à droite --- */
+.contact-corps {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 1.5rem;
 	max-width: 1160px;
 	margin: auto;
-	padding-inline: 1.5rem;
+	padding: 2.5rem 1.5rem;
 }
 
-.accueil h2,
-.accueil h3,
-.accueil p { margin: 0; }
+.contact-colonne {
+	flex: 1 1 280px;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
 
-.accueil section { padding-block: 4.5rem; }
+.contact-formulaire { flex: 2 1 420px; }
 
-.accueil h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.2; }
+/* Une "carte" = un cadre blanc avec une fine bordure */
+.contact-carte {
+	padding: 1.25rem;
+	border: 1px solid var(--bordure);
+	border-radius: .4rem;
+	background: #fff;
+}
 
-.accueil a:focus-visible {
+.contact-carte-douce { background: var(--fond-doux); }
+
+.contact-carte h2 {
+	margin: 0 0 .5rem;
+	font-size: 1.1rem;
+}
+
+.contact-formulaire h2 { font-size: 1.3rem; }
+
+.contact-texte-doux {
+	margin: 0 0 1rem;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+/* --- Coordonnées : nom en petit, valeur en gras, note en dessous --- */
+.contact-coordonnee {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--bordure);
+}
+
+.contact-coordonnee-nom {
+	display: block;
+	margin-bottom: .2rem;
+	color: var(--couleur-douce);
+	font-size: .75rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+.contact-coordonnee a {
+	color: inherit;
+	font-weight: 700;
+}
+
+.contact-coordonnee small {
+	display: block;
+	color: var(--couleur-douce);
+}
+
+.contact-engagements {
+	margin: 0;
+	padding-left: 1.1rem;
+	font-size: .9rem;
+}
+
+.contact-engagements li + li { margin-top: .5rem; }
+
+/* --- Les 3 étapes du bas --- */
+.contact-etapes {
+	padding: 2rem 1.5rem 3rem;
+	border-top: 1px solid var(--bordure);
+	background: var(--fond-doux);
+}
+
+.contact-etapes-contenu {
+	max-width: 1160px;
+	margin: auto;
+}
+
+.contact-etapes h2 {
+	margin: 0 0 1rem;
+	font-size: 1.1rem;
+}
+
+.contact-etapes-liste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.contact-etape {
+	flex: 1 1 220px;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bordure);
+	border-radius: .4rem;
+	background: #fff;
+}
+
+.contact-etape-label {
+	margin: 0 0 .5rem;
+	color: var(--couleur-douce);
+	font-size: .75rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+.contact-etape h3 {
+	margin: 0 0 .35rem;
+	font-size: 1rem;
+}
+
+.contact-etape p:last-child {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+/* --- Formulaire Contact Form 7 (le plugin fabrique le HTML, on le met en forme) --- */
+.contact-formulaire .wpcf7-form-control-wrap { display: block; }
+
+.contact-formulaire label {
+	display: block;
+	margin-bottom: 1rem;
+	font-size: .9rem;
+	font-weight: 600;
+}
+
+.contact-formulaire input[type="text"],
+.contact-formulaire input[type="email"],
+.contact-formulaire input[type="tel"],
+.contact-formulaire select,
+.contact-formulaire textarea {
+	display: block;
+	width: 100%;
+	margin-top: .3rem;
+	padding: .6rem .75rem;
+	border: 1px solid var(--bordure);
+	border-radius: .3rem;
+	font: inherit;
+	background: #fff;
+}
+
+.contact-formulaire textarea { min-height: 7rem; }
+
+/* Deux champs côte à côte : à mettre dans <div class="champs-ligne"> dans le formulaire */
+.contact-formulaire .champs-ligne {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+}
+
+.contact-formulaire .champs-ligne > label { flex: 1 1 14rem; }
+
+.contact-formulaire .wpcf7-submit {
+	padding: .7rem 1.4rem;
+	border: 2px solid var(--couleur-principale);
+	border-radius: .4rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.contact-formulaire .wpcf7-submit:hover {
+	border-color: var(--accent);
+	color: var(--couleur-principale);
+	background: var(--accent);
+}
+
+/* Contour visible au clavier (accessibilité) */
+.contact-formulaire :focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   5. PAGE ACCUEIL (template-accueil.php)
+   ========================================================================== */
+
+/* --- Bandeau du haut : gris foncé, ou image choisie dans l'admin --- */
+.accueil-bandeau {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 380px;
+	padding: 3rem 1.5rem;
+	color: #fff;
+	background: var(--couleur-principale) center / cover no-repeat;
+}
+
+/* Voile sombre par-dessus l'image : le texte blanc reste lisible */
+.accueil-bandeau::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: #0000008c;
+}
+
+.accueil-bandeau-texte {
+	position: relative;   /* passe au-dessus du voile */
+	max-width: 700px;
+	text-align: center;
+}
+
+.accueil-bandeau h1 {
+	margin: 0 0 1rem;
+	font-size: 2.4rem;
+	line-height: 1.2;
+}
+
+.accueil-bandeau p {
+	margin: 0 0 1.5rem;
+	font-size: 1.1rem;
+}
+
+/* Bouton clair, utilisé sur les fonds sombres (bandeau du haut et bloc du bas) */
+.accueil-bouton {
+	display: inline-block;
+	padding: .8rem 1.6rem;
+	border: 2px solid #fff;
+	border-radius: .4rem;
+	color: var(--couleur-principale);
+	background: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .2s ease, border-color .2s ease;
+}
+
+.accueil-bouton:hover {
+	border-color: var(--accent);
+	background: var(--accent);
+}
+
+.accueil-bouton:focus-visible,
+.accueil-carte a:focus-visible {
 	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 }
 
-/* Petit texte en majuscules au-dessus des titres */
-.accueil .surtitre {
-	margin-bottom: 1rem;
-	font-family: ui-monospace, Menlo, Consolas, monospace;
-	font-size: .8rem;
-	letter-spacing: .05em;
-	text-transform: uppercase;
+/* --- Bloc Prestations : 3 cartes côte à côte --- */
+.accueil-section {
+	max-width: 1160px;
+	margin: auto;
+	padding: 3rem 1.5rem;
 }
 
-/* --- Boutons et liens --- */
-.bouton {
-	display: inline-block;
-	padding: .8rem 1.4rem;
-	border: 1px solid transparent;
-	border-radius: .35rem;
-	font-weight: 600;
-	text-decoration: none;
+.accueil-section h2,
+.accueil-presentation h2 {
+	margin: 0 0 .5rem;
+	font-size: 1.6rem;
 }
 
-.bouton:hover { opacity: .85; }
+.accueil-section h2,
+.accueil-intro { text-align: center; }
 
-.bouton-plein { background: #fff; color: var(--couleur-principale); }
-.bouton-contour { border-color: #fff; color: #fff; }
-
-.lien-fleche {
-	font-weight: 600;
-	color: var(--couleur-texte);
-	text-decoration: none;
+.accueil-intro {
+	margin: 0 0 2rem;
+	color: var(--couleur-douce);
 }
 
-.lien-fleche::after { content: " →"; }
-.lien-fleche:hover { text-decoration: underline; }
-
-/* --- 4.1 Bandeau du haut (image de fond choisie dans l'administration) --- */
-.hero {
-	display: flex;
-	align-items: center;
-	min-height: 32rem;
-	color: #fff;
-	background-color: var(--couleur-principale);
-	background-image: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / .55)), var(--hero-image, none);
-	background-size: cover;
-	background-position: center;
-}
-
-.hero .conteneur { flex: 1; }
-.accueil .hero-titre { max-width: 14em; margin-bottom: 1.25rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
-.hero-texte { max-width: 38rem; margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.6; }
-
-.boutons {
-	display: flex;
-	flex-wrap: wrap;
-	gap: .9rem;
-}
-
-/* --- 4.2 Prestations : titre + 3 cartes côte à côte --- */
-.section-entete {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 1rem;
-	margin-bottom: 2.5rem;
-}
-
-.intro { max-width: 36rem; margin-top: .75rem; color: var(--couleur-douce); line-height: 1.6; }
-
-.cartes {
+.accueil-cartes {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1.5rem;
 }
 
-/* 3 cartes par ligne : (100% - 2 espaces de 1.5rem) / 3 */
-.carte {
+.accueil-carte {
+	flex: 1 1 280px;
 	display: flex;
 	flex-direction: column;
-	flex: 0 0 calc((100% - 3rem) / 3);
 	overflow: hidden;
 	border: 1px solid var(--bordure);
-	border-radius: .5rem;
+	border-radius: .4rem;
 	background: #fff;
 }
 
-.carte img {
+.accueil-carte img {
 	display: block;
 	width: 100%;
-	height: 13rem;
-	object-fit: cover;
+	height: 200px;
+	object-fit: cover;   /* l'image remplit le cadre sans être déformée */
 }
 
-.carte-corps {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: .6rem;
-	padding: 1.5rem;
+.accueil-carte-texte { padding: 1.25rem; }
+
+.accueil-carte h3 {
+	margin: 0 0 .5rem;
+	font-size: 1.15rem;
 }
 
-.carte h3 { font-size: 1.25rem; }
-.carte-soustitre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; color: var(--couleur-douce); }
-.carte-corps p { line-height: 1.5; }
-.carte-corps .lien-fleche { margin-top: auto; }   /* le lien reste en bas de la carte */
+.accueil-carte p {
+	margin: 0 0 1rem;
+	color: var(--couleur-douce);
+}
 
-/* --- 4.3 Présentation : image à gauche, texte à droite --- */
-.presentation { background: var(--fond-doux); }
+.accueil-carte a {
+	color: var(--couleur-principale);
+	font-weight: 700;
+}
 
-.presentation-grille {
+/* --- Présentation : texte et chiffres à gauche, image à droite --- */
+.accueil-presentation {
+	padding: 3rem 1.5rem;
+	background: var(--fond-doux);
+}
+
+.accueil-presentation-contenu {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 3rem;
+	gap: 2rem;
+	max-width: 1160px;
+	margin: auto;
 }
 
-.presentation-image,
-.presentation-texte { flex: 1 1 20rem; }
+.accueil-presentation-texte { flex: 1 1 380px; }
 
-.presentation-image img {
+.accueil-presentation-image { flex: 1 1 320px; }
+
+.accueil-presentation-image img {
 	display: block;
 	width: 100%;
 	height: auto;
-	border-radius: .5rem;
+	border-radius: .4rem;
 }
 
-.presentation-texte h2 { margin-bottom: 1.5rem; }
-.presentation-texte p { margin-bottom: 1rem; color: var(--couleur-douce); line-height: 1.7; }
-.presentation-texte .surtitre { color: var(--couleur-douce); }
-
-/* Les 3 chiffres clés */
-.chiffres {
+.accueil-chiffres {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1rem 2rem;
-	margin: 2rem 0 0;
-	padding: 1.5rem 0 0;
-	border-top: 1px solid var(--bordure);
-	list-style: none;
+	gap: 1.5rem;
+	margin-top: 1.5rem;
 }
 
-.chiffres li { flex: 1 1 8rem; }
-.chiffres strong { display: block; font-size: 1.6rem; }
-.chiffres span { color: var(--couleur-douce); font-size: .9rem; }
+.accueil-chiffre {
+	flex: 1 1 140px;
+	display: flex;
+	flex-direction: column;
+	gap: .25rem;
+	padding-top: .75rem;
+	border-top: 3px solid var(--accent);
+}
 
-/* --- 4.4 Appel à l'action (bloc sombre du bas) --- */
-.cta {
+.accueil-chiffre strong { font-size: 1.8rem; }
+
+.accueil-chiffre span {
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+
+/* ==========================================================================
+   6. PAGE ENTREPRISE (template-entreprise.php)
+   ========================================================================== */
+
+/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
+.entreprise-bandeau {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 220px;
+	padding: 2rem 1.5rem;
+	background: var(--bordure) center / cover no-repeat;
+}
+
+/* Cadre blanc semi-transparent : le texte reste lisible sur une image */
+.entreprise-bandeau-texte {
+	max-width: 640px;
+	padding: 1.5rem 2rem;
+	text-align: center;
+	background: #ffffffd9;
+}
+
+.entreprise-bandeau h1 {
+	display: inline-block;
+	margin: 0 0 1rem;
+	padding: .6rem 1rem;
+	border-top: 1px solid var(--couleur-principale);
+	border-bottom: 1px solid var(--couleur-principale);
+	font-size: 1.8rem;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.entreprise-bandeau p {
+	margin: 0;
+	color: var(--couleur-douce);
+}
+
+/* --- Présentation : photo à gauche, texte à droite --- */
+.entreprise-presentation {
+	padding: 3rem 1.5rem;
+	background: #fff;
+}
+
+.entreprise-presentation-contenu {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 1.5rem;
-	padding: 3rem;
-	border-radius: .5rem;
-	color: #fff;
-	background: var(--couleur-principale);
+	gap: 2rem;
+	max-width: 1160px;
+	margin: auto;
 }
 
-.cta h2 { margin-bottom: .75rem; }
-.cta p { max-width: 36rem; line-height: 1.6; }
+.entreprise-photo { flex: 1 1 280px; }
+
+.entreprise-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: .4rem;
+}
+
+.entreprise-presentation-texte { flex: 1.4 1 380px; }
+
+.entreprise-presentation h2 {
+	margin: 0 0 1rem;
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+.entreprise-presentation-texte p {
+	margin: 0 0 1rem;
+	color: var(--couleur-douce);
+}
+
+/* --- Les 3 chiffres : valeur en police "machine", texte en dessous --- */
+.entreprise-chiffres {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem 2rem;
+	margin-top: 1.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--bordure);
+}
+
+.entreprise-chiffre {
+	display: flex;
+	flex-direction: column;
+	gap: .2rem;
+}
+
+.entreprise-chiffre strong {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 1.1rem;
+}
+
+.entreprise-chiffre span {
+	color: var(--couleur-douce);
+	font-size: .8rem;
+}
+
+/* --- Méthode de travail : 3 cartes --- */
+.entreprise-methode {
+	padding: 3rem 1.5rem;
+	border-top: 1px solid var(--bordure);
+	background: var(--fond-doux);
+}
+
+.entreprise-methode-contenu {
+	max-width: 1160px;
+	margin: auto;
+}
+
+.entreprise-methode h2 {
+	margin: 0 0 1.5rem;
+	font-size: 1.2rem;
+}
+
+.entreprise-etapes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.entreprise-etape {
+	flex: 1 1 220px;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bordure);
+	background: #fff;
+}
+
+.entreprise-etape-label {
+	margin: 0 0 .75rem;
+	color: var(--couleur-douce);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .7rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+.entreprise-etape h3 {
+	margin: 0 0 .5rem;
+	font-size: 1rem;
+}
+
+.entreprise-etape p:last-child {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}

@@ -38,3 +38,10 @@
 		text-align: center;
 	}
 }
+
+/* --- Page Contact : titres de sections dans la metabox --- */
+.solier-section {
+	margin: 1.5rem 0 .5rem;
+	padding-top: 1rem;
+	border-top: 1px solid #c3c4c7;
+}
