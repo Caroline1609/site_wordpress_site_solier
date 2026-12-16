@@ -32,6 +32,7 @@ function solier_contact_champs() {
 		'sec_coord'     => array('type' => 'section', 'label' => 'Carte « Coordonnées »'),
 		'coord_titre'   => array('type' => 'text', 'label' => 'Titre de la carte', 'defaut' => 'Coordonnées directes'),
 		'coord_texte'   => array('type' => 'textarea', 'label' => 'Texte de présentation', 'defaut' => 'Un interlocuteur unique du premier appel à la réception du chantier.'),
+		'adresse'       => array('type' => 'textarea', 'label' => 'Adresse de l’entreprise', 'aide' => 'Facultatif. Une ligne par élément de l’adresse.'),
 		'tel'           => array('type' => 'text', 'label' => 'Téléphone', 'aide' => "Laisser vide pour reprendre le numéro de l'en-tête (Apparence > Personnaliser)."),
 		'tel_horaires'  => array('type' => 'text', 'label' => 'Horaires', 'defaut' => 'Lun – Ven · 08h00 – 18h00'),
 		'email'         => array('type' => 'text', 'label' => 'Adresse e-mail', 'defaut' => 'contact@bk-sol.fr'),

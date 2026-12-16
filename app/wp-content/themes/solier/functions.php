@@ -10,6 +10,7 @@ require_once get_theme_file_path('/inc/metabox.php');
 require_once get_theme_file_path('/inc/accueil.php');
 require_once get_theme_file_path('/inc/contact.php');
 require_once get_theme_file_path('/inc/entreprise.php');
+require_once get_theme_file_path('/inc/revetement-sol.php');
 
 function solier_setup() {
     // Logo modifiable dans l'admin (Apparence > Personnaliser > Identité du site)
@@ -32,6 +33,14 @@ function solier_enqueue_assets() {
 
     wp_enqueue_style('solier-style', get_stylesheet_uri(), array(), $theme_version);
     wp_enqueue_style('solier-responsive', get_theme_file_uri('/asset/css/responsive.css'), array('solier-style'), $theme_version);
+
+    wp_enqueue_script(
+        'solier-menu-burger',
+        get_theme_file_uri('/asset/js/menu-burger.js'),
+        array(),
+        $theme_version,
+        true
+    );
 
     wp_enqueue_script(
         'solier-accessibilite',

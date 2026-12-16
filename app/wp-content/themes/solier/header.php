@@ -30,12 +30,20 @@
                 <?php endif; ?>
             </div>
 
+            <!-- BURGER : visible uniquement sur téléphone/tablette (voir responsive.css).
+                 Le JavaScript (menu-burger.js) l'ouvre et le ferme. -->
+            <button type="button" class="burger" aria-expanded="false" aria-controls="menus-entete" aria-label="<?php esc_attr_e('Ouvrir le menu', 'solier'); ?>">
+                <span class="burger-barre"></span>
+                <span class="burger-barre"></span>
+                <span class="burger-barre"></span>
+            </button>
+
             <!-- Nom du site : caché à l'écran mais lu par les lecteurs d'écran.
                  (Ce n'est pas un <h1> : chaque page a son propre titre principal.) -->
             <p class="texte-cache"><?php bloginfo('name'); ?></p>
 
             <!-- MILIEU : les deux menus, l'un sous l'autre -->
-            <div class="menus-entete">
+            <div class="menus-entete" id="menus-entete">
                 <nav class="navigation-pages" aria-label="<?php esc_attr_e('Navigation principale', 'solier'); ?>">
                     <?php
                     wp_nav_menu(array(

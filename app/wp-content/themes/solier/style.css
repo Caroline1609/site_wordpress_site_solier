@@ -125,6 +125,9 @@ Version: 1.0.0
 	text-decoration: underline;
 }
 
+/* Bouton burger : caché sur ordinateur (il apparaît dans responsive.css) */
+.burger { display: none; }
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .texte-cache {
 	position: absolute;
@@ -267,7 +270,9 @@ Version: 1.0.0
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 220px;
+	/* Hauteur du bandeau : s'adapte à la largeur de l'écran (mini 300px, maxi 520px)
+	   pour qu'on voie une plus grande partie de l'image */
+	min-height: clamp(300px, 35vw, 520px);
 	padding: 2rem 1.5rem;
 	background: var(--bordure) center / cover no-repeat;
 }
@@ -809,4 +814,201 @@ Version: 1.0.0
 	margin: 0;
 	color: var(--couleur-douce);
 	font-size: .9rem;
+}
+
+/* ==========================================================================
+   7. PAGE REVÊTEMENT DE SOL (template-revetement-sol.php)
+   ========================================================================== */
+
+/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
+.sol-bandeau {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: clamp(260px, 30vw, 420px);
+	padding: 2rem 1.5rem;
+	background: var(--bordure) center / cover no-repeat;
+}
+
+/* Cadre blanc semi-transparent : le texte reste lisible sur une image */
+.sol-bandeau-texte {
+	max-width: 640px;
+	padding: 1.5rem 2rem;
+	text-align: center;
+	background: #ffffffd9;
+}
+
+.sol-bandeau h1 {
+	display: inline-block;
+	margin: 0 0 1rem;
+	padding: .6rem 1rem;
+	border-top: 1px solid var(--couleur-principale);
+	border-bottom: 1px solid var(--couleur-principale);
+	font-size: 1.8rem;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+
+.sol-bandeau p {
+	margin: 0;
+	color: var(--couleur-douce);
+}
+
+/* --- Blocs texte + photo (le bloc 2 est en gris et inversé) --- */
+.sol-bloc {
+	padding: 3rem 1.5rem;
+	background: #fff;
+}
+
+.sol-bloc-gris {
+	border-top: 1px solid var(--bordure);
+	background: var(--fond-doux);
+}
+
+.sol-bloc-contenu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2.5rem;
+	max-width: 1160px;
+	margin: auto;
+}
+
+.sol-bloc-texte { flex: 1.2 1 380px; }
+
+.sol-photo { flex: 1 1 320px; }
+
+.sol-photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: .4rem;
+}
+
+/* Sans photo : le texte garde une largeur de lecture confortable */
+.sol-bloc-sans-photo .sol-bloc-texte { max-width: 760px; }
+
+.sol-label {
+	margin: 0 0 .75rem;
+	color: var(--couleur-douce);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .7rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+.sol-bloc h2 {
+	margin: 0 0 1rem;
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+.sol-bloc-texte p {
+	margin: 0 0 1rem;
+	color: var(--couleur-douce);
+}
+
+.sol-bloc-texte .sol-label { margin-bottom: .75rem; }
+
+/* --- Puces (Moquette, Sol PVC...) --- */
+.sol-puces {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin: 1.5rem 0 0;
+	padding: 1rem 0 0;
+	border-top: 1px solid var(--bordure);
+	list-style: none;
+}
+
+.sol-puces li {
+	flex: 1 1 110px;
+	padding: .5rem .75rem;
+	border: 1px solid var(--bordure);
+	background: #fff;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .8rem;
+	text-align: center;
+}
+
+/* --- 2 petites cartes (matières synthétiques / naturelles) --- */
+.sol-cartes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.sol-carte {
+	flex: 1 1 200px;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bordure);
+	background: #fff;
+}
+
+.sol-carte h3 {
+	margin: 0 0 .5rem;
+	color: var(--couleur-douce);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .7rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+.sol-carte p {
+	margin: 0;
+	font-size: .9rem;
+}
+
+/* --- Bloc du bas : appel à l'action --- */
+.sol-cta { padding: 3rem 1.5rem; }
+
+.sol-cta-contenu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	max-width: 1160px;
+	margin: auto;
+	padding: 1.5rem 2rem;
+	border: 2px solid var(--couleur-principale);
+}
+
+.sol-cta-texte { flex: 1 1 280px; }
+
+.sol-cta h2 {
+	margin: 0 0 .4rem;
+	font-size: 1.1rem;
+	text-transform: uppercase;
+}
+
+.sol-cta p {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+.sol-bouton {
+	flex: 0 0 auto;
+	padding: .8rem 1.4rem;
+	border: 2px solid var(--couleur-principale);
+	border-radius: .4rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.sol-bouton:hover {
+	border-color: var(--accent);
+	color: var(--couleur-principale);
+	background: var(--accent);
+}
+
+.sol-bouton:focus-visible,
+.sol-bloc a:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
 }

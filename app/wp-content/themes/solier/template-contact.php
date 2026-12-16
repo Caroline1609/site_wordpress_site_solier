@@ -43,6 +43,13 @@ $engagements = array_filter(array_map('trim', explode("\n", solier_contact('eng_
 				<h2><?php echo esc_html(solier_contact('coord_titre')); ?></h2>
 				<p class="contact-texte-doux"><?php echo solier_texte_lignes(solier_contact('coord_texte')); ?></p>
 
+				<?php if (solier_contact('adresse')) : ?>
+					<div class="contact-coordonnee">
+						<span class="contact-coordonnee-nom"><?php esc_html_e('Adresse', 'solier'); ?></span>
+						<strong><?php echo solier_texte_lignes(solier_contact('adresse')); ?></strong>
+					</div>
+				<?php endif; ?>
+
 				<?php if ($telephone) : ?>
 					<div class="contact-coordonnee">
 						<span class="contact-coordonnee-nom"><?php esc_html_e('Téléphone', 'solier'); ?></span>

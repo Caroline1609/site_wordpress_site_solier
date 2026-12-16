@@ -5,25 +5,59 @@
    Tout est en flexbox (pas de grid).
    ========================================================================== */
 
-/* --- Tablette (900 px et moins) --- */
+/* --- Tablette et téléphone (900 px et moins) : menu burger --- */
 @media (max-width: 900px) {
-	/* En-tête : logo et bouton sur la 1re ligne, les menus en dessous */
-	.contenu-entete { flex-wrap: wrap; }
-	.menus-entete { order: 3; flex-basis: 100%; }
-}
-
-/* --- Téléphone (600 px et moins) --- */
-@media (max-width: 600px) {
-	/* En-tête */
+	/* En-tête : logo à gauche, burger à droite, puis le menu en dessous */
 	.contenu-entete {
-		gap: .5rem;
+		flex-wrap: wrap;
+		gap: .75rem;
 		padding: .8rem 1rem;
 	}
 
 	.logo img { max-height: 64px; }
 
+	/* Le bouton burger apparaît (seulement si le JavaScript est chargé) */
+	.burger-actif .burger {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		width: 3rem;
+		height: 3rem;
+		margin-left: auto;
+		padding: 0 .7rem;
+		border: 2px solid var(--couleur-principale);
+		border-radius: .4rem;
+		color: var(--couleur-principale);
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.burger-barre {
+		display: block;
+		height: 3px;
+		border-radius: 2px;
+		background: currentColor;
+		transition: transform .25s ease, opacity .2s ease;
+	}
+
+	/* Burger ouvert : les 3 barres forment une croix */
+	.menu-ouvert .burger-barre:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+	.menu-ouvert .burger-barre:nth-child(2) { opacity: 0; }
+	.menu-ouvert .burger-barre:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+	/* Menus et bouton rendez-vous : sous le logo, sur toute la largeur */
+	.menus-entete { order: 3; flex-basis: 100%; }
+	.actions-entete { order: 4; flex-basis: 100%; }
+
+	/* Cachés tant que le burger n'est pas ouvert */
+	.burger-actif:not(.menu-ouvert) .menus-entete,
+	.burger-actif:not(.menu-ouvert) .actions-entete {
+		display: none;
+	}
+
 	/* Menus : liens les uns sous les autres, sous-menus toujours visibles */
-	.menu { flex-direction: column; }
+	.menu { flex-direction: column; width: 100%; }
 	.menu a { text-align: center; }
 
 	.menu .sub-menu {
@@ -35,9 +69,10 @@
 		box-shadow: none;
 	}
 
-	.menu .sub-menu a {
-		font-size: .95rem;
-	}
+	.menu .sub-menu a { font-size: .95rem; }
+	.menu-item-has-children > a::after { display: none; }
+
+	.menus-entete { align-items: stretch; }
 }
 
 /* --- Page Contact sur téléphone (600 px et moins) --- */
@@ -63,3 +98,14 @@
 	.entreprise-presentation,
 	.entreprise-methode { padding: 2rem 1rem; }
 }
+
+/* --- Page Revêtement de sol sur téléphone (600 px et moins) --- */
+@media (max-width: 600px) {
+	.sol-bandeau-texte { padding: 1rem; }
+	.sol-bandeau h1 { font-size: 1.4rem; }
+	.sol-bloc,
+	.sol-cta { padding: 2rem 1rem; }
+	.sol-cta-contenu { padding: 1.25rem; }
+	.sol-bouton { width: 100%; text-align: center; }
+}
+
