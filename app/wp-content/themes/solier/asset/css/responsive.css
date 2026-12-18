@@ -84,10 +84,14 @@
 
 /* --- Page Accueil sur téléphone (600 px et moins) --- */
 @media (max-width: 600px) {
-	.accueil-bandeau { min-height: 280px; padding: 2rem 1rem; }
-	.accueil-bandeau h1 { font-size: 1.7rem; }
+	.accueil-bandeau { min-height: 320px; padding: 2rem 1rem; }
+	.accueil-bandeau h1 { font-size: 1.6rem; }
 	.accueil-section,
 	.accueil-presentation { padding: 2rem 1rem; }
+	.accueil-rdv { padding: 2rem 1rem 3rem; }
+	.accueil-rdv-contenu { padding: 1.25rem; }
+	.accueil-rdv .accueil-bouton { width: 100%; text-align: center; }
+	.accueil-infos { flex-direction: column; align-items: center; gap: .25rem; }
 }
 
 
@@ -105,7 +109,13 @@
 	.sol-bandeau h1 { font-size: 1.4rem; }
 	.sol-bloc,
 	.sol-cta { padding: 2rem 1rem; }
+	.peinture-carte { flex-basis: 100%; }
 	.sol-cta-contenu { padding: 1.25rem; }
 	.sol-bouton { width: 100%; text-align: center; }
 }
 
+/* --- Pied de page sur téléphone (600 px et moins) --- */
+@media (max-width: 600px) {
+	.pied-contenu { gap: 2rem; padding: 2rem 1rem; }
+	.pied-bas-contenu { flex-direction: column; text-align: center; }
+}

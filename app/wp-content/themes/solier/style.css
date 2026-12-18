@@ -2,7 +2,7 @@
 Theme Name: Solier
 Author: Caroline
 Description: Thème personnalisé
-Version: 1.0.0
+Version: 1.1.0
 */
 
 :root {
@@ -491,61 +491,51 @@ Version: 1.0.0
 
 /* ==========================================================================
    5. PAGE ACCUEIL (template-accueil.php)
+   Tout est en flexbox (pas de grid).
    ========================================================================== */
 
-/* --- Bandeau du haut : gris foncé, ou image choisie dans l'admin --- */
-.accueil-bandeau {
-	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 380px;
-	padding: 3rem 1.5rem;
-	color: #fff;
-	background: var(--couleur-principale) center / cover no-repeat;
+/* Petite étiquette en capitales (au-dessus des titres) */
+.accueil-etiquette {
+	margin: 0 0 .75rem;
+	color: var(--couleur-douce);
+	font-size: .75rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
 }
 
-/* Voile sombre par-dessus l'image : le texte blanc reste lisible */
-.accueil-bandeau::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: #0000008c;
+/* Emplacement gris quand aucune image n'a été choisie */
+.accueil-vide {
+	width: 100%;
+	height: 200px;
+	border: 1px dashed #b5b5b5;
+	background: var(--fond-doux);
 }
 
-.accueil-bandeau-texte {
-	position: relative;   /* passe au-dessus du voile */
-	max-width: 700px;
-	text-align: center;
-}
+.accueil-vide-grand { height: 320px; }
 
-.accueil-bandeau h1 {
-	margin: 0 0 1rem;
-	font-size: 2.4rem;
-	line-height: 1.2;
-}
-
-.accueil-bandeau p {
-	margin: 0 0 1.5rem;
-	font-size: 1.1rem;
-}
-
-/* Bouton clair, utilisé sur les fonds sombres (bandeau du haut et bloc du bas) */
+/* --- Boutons : foncé (par défaut) ou avec contour --- */
 .accueil-bouton {
 	display: inline-block;
-	padding: .8rem 1.6rem;
-	border: 2px solid #fff;
-	border-radius: .4rem;
-	color: var(--couleur-principale);
-	background: #fff;
+	padding: .75rem 1.4rem;
+	border: 2px solid var(--couleur-principale);
+	border-radius: .25rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	font-size: .95rem;
 	font-weight: 700;
 	text-decoration: none;
-	transition: background-color .2s ease, border-color .2s ease;
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
 }
 
 .accueil-bouton:hover {
 	border-color: var(--accent);
+	color: var(--couleur-principale);
 	background: var(--accent);
+}
+
+.accueil-bouton-contour {
+	color: var(--couleur-principale);
+	background: #fff;
 }
 
 .accueil-bouton:focus-visible,
@@ -554,83 +544,164 @@ Version: 1.0.0
 	outline-offset: 3px;
 }
 
-/* --- Bloc Prestations : 3 cartes côte à côte --- */
+/* --- 1. Bandeau du haut : gris clair, ou image choisie dans l'admin --- */
+.accueil-bandeau {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 440px;
+	padding: 3rem 1.5rem;
+	color: var(--couleur-texte);
+	background: var(--bordure) center / cover no-repeat;
+}
+
+/* Voile clair par-dessus l'image : le texte foncé reste lisible */
+.accueil-bandeau::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: #ffffffb3;
+}
+
+.accueil-bandeau-texte {
+	position: relative;   /* passe au-dessus du voile */
+	max-width: 720px;
+	text-align: center;
+}
+
+.accueil-bandeau h1 {
+	margin: 0 0 1.25rem;
+	font-size: 2.2rem;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+.accueil-accroche {
+	margin: 0 0 1rem;
+	font-weight: 700;
+}
+
+.accueil-bandeau-paragraphe { margin: 0 0 1.75rem; }
+
+.accueil-boutons {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .75rem;
+}
+
+/* Les 3 petites infos sous les boutons */
+.accueil-infos {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .5rem 2rem;
+	margin: 2rem 0 0;
+	padding: 1rem 0 0;
+	border-top: 1px solid #00000026;
+	color: var(--couleur-douce);
+	font-size: .8rem;
+	list-style: none;
+}
+
+.accueil-infos li::before { content: "/ "; }
+
+/* --- 2. Prestations : titre à gauche, texte à droite, puis 4 cartes --- */
 .accueil-section {
 	max-width: 1160px;
 	margin: auto;
-	padding: 3rem 1.5rem;
+	padding: 3.5rem 1.5rem;
 }
 
-.accueil-section h2,
-.accueil-presentation h2 {
-	margin: 0 0 .5rem;
-	font-size: 1.6rem;
+.accueil-section-entete {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	margin-bottom: 2rem;
 }
 
+.accueil-section-titre { flex: 1 1 380px; }
+
 .accueil-section h2,
-.accueil-intro { text-align: center; }
+.accueil-presentation h2,
+.accueil-rdv h2 {
+	margin: 0;
+	font-size: 1.5rem;
+	line-height: 1.25;
+	text-transform: uppercase;
+}
 
 .accueil-intro {
-	margin: 0 0 2rem;
+	flex: 0 1 320px;
+	margin: 0;
 	color: var(--couleur-douce);
+	font-size: .9rem;
 }
 
 .accueil-cartes {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1.5rem;
+	gap: 1.25rem;
 }
 
 .accueil-carte {
-	flex: 1 1 280px;
+	flex: 1 1 220px;
 	display: flex;
 	flex-direction: column;
-	overflow: hidden;
+	gap: 1rem;
+	padding: 1rem;
 	border: 1px solid var(--bordure);
-	border-radius: .4rem;
+	border-radius: .25rem;
 	background: #fff;
 }
 
 .accueil-carte img {
 	display: block;
 	width: 100%;
-	height: 200px;
+	height: 160px;
 	object-fit: cover;   /* l'image remplit le cadre sans être déformée */
 }
 
-.accueil-carte-texte { padding: 1.25rem; }
+.accueil-carte .accueil-vide { height: 160px; }
+
+.accueil-carte-texte { flex: 1; }
 
 .accueil-carte h3 {
 	margin: 0 0 .5rem;
-	font-size: 1.15rem;
+	font-size: .95rem;
+	text-transform: uppercase;
 }
 
 .accueil-carte p {
 	margin: 0 0 1rem;
 	color: var(--couleur-douce);
+	font-size: .9rem;
 }
 
 .accueil-carte a {
 	color: var(--couleur-principale);
+	font-size: .9rem;
 	font-weight: 700;
 }
 
-/* --- Présentation : texte et chiffres à gauche, image à droite --- */
+/* --- 3. Qui sommes-nous : photo à gauche, texte à droite --- */
 .accueil-presentation {
-	padding: 3rem 1.5rem;
-	background: var(--fond-doux);
+	padding: 3.5rem 1.5rem;
+	border-top: 1px solid var(--bordure);
+	background: #fafafa;
 }
 
 .accueil-presentation-contenu {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 2rem;
+	gap: 2.5rem;
 	max-width: 1160px;
 	margin: auto;
 }
-
-.accueil-presentation-texte { flex: 1 1 380px; }
 
 .accueil-presentation-image { flex: 1 1 320px; }
 
@@ -638,28 +709,44 @@ Version: 1.0.0
 	display: block;
 	width: 100%;
 	height: auto;
-	border-radius: .4rem;
+	border-radius: .25rem;
 }
 
-.accueil-chiffres {
+.accueil-presentation-texte { flex: 1 1 320px; }
+
+.accueil-presentation-texte p { margin: 0 0 1rem; }
+
+.accueil-presentation-texte .accueil-etiquette { margin-bottom: .75rem; }
+
+.accueil-presentation h2 {
+	margin-bottom: 1rem;
+	text-transform: none;
+}
+
+.accueil-presentation .accueil-bouton { margin-top: .5rem; }
+
+/* --- 4. Bandeau rendez-vous : cadre avec texte à gauche, bouton à droite --- */
+.accueil-rdv {
+	max-width: 1160px;
+	margin: auto;
+	padding: 3rem 1.5rem 4rem;
+}
+
+.accueil-rdv-contenu {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1.5rem;
-	margin-top: 1.5rem;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.25rem 2rem;
+	padding: 1.75rem 2rem;
+	border: 2px solid var(--couleur-principale);
+	background: #fff;
 }
 
-.accueil-chiffre {
-	flex: 1 1 140px;
-	display: flex;
-	flex-direction: column;
-	gap: .25rem;
-	padding-top: .75rem;
-	border-top: 3px solid var(--accent);
-}
+.accueil-rdv h2 { font-size: 1.1rem; }
 
-.accueil-chiffre strong { font-size: 1.8rem; }
-
-.accueil-chiffre span {
+.accueil-rdv-texte p {
+	margin: .5rem 0 0;
 	color: var(--couleur-douce);
 	font-size: .9rem;
 }
@@ -1012,3 +1099,224 @@ Version: 1.0.0
 	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 }
+
+/* ==========================================================================
+   8. PAGE PEINTURE (template-peinture.php)
+   Le bandeau, le bloc texte + photo et le bloc du bas utilisent le style
+   de la page Revêtement de sol (section 7). Ici : seulement les 4 cartes.
+   ========================================================================== */
+
+.peinture-prestations {
+	max-width: 1160px;
+	margin: auto;
+}
+
+.peinture-prestations h2 {
+	margin: 0 0 1.5rem;
+	font-size: 1.15rem;
+}
+
+/* 2 cartes par ligne, 1 seule sur petit écran */
+.peinture-cartes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.peinture-carte {
+	flex: 1 1 320px;
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bordure);
+	background: #fff;
+}
+
+.peinture-carte .sol-label {
+	margin: 0 0 .75rem;
+	font-size: .65rem;
+}
+
+.peinture-carte h3 {
+	margin: 0 0 .4rem;
+	font-size: 1rem;
+}
+
+.peinture-carte p:last-child {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .85rem;
+}
+
+
+/* ==========================================================================
+   9. PAGE PAR DÉFAUT (page.php)
+   Le bandeau du titre utilise le style de la section 7 (sol-bandeau).
+   Ici : la mise en forme du texte écrit dans l'éditeur WordPress.
+   ========================================================================== */
+
+.page-defaut-contenu {
+	max-width: 760px;
+	margin: auto;
+}
+
+.page-defaut-contenu > :first-child { margin-top: 0; }
+
+.page-defaut-contenu h2 {
+	margin: 2rem 0 .75rem;
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+.page-defaut-contenu h3 {
+	margin: 1.5rem 0 .5rem;
+	font-size: 1.2rem;
+}
+
+.page-defaut-contenu p,
+.page-defaut-contenu ul,
+.page-defaut-contenu ol {
+	margin: 0 0 1rem;
+}
+
+.page-defaut-contenu ul,
+.page-defaut-contenu ol { padding-left: 1.5rem; }
+
+.page-defaut-contenu a { color: var(--couleur-principale); }
+
+.page-defaut-contenu a:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+
+/* Les images de l'éditeur ne dépassent jamais la page */
+.page-defaut-contenu img {
+	max-width: 100%;
+	height: auto;
+}
+
+.page-defaut-contenu blockquote {
+	margin: 1.5rem 0;
+	padding: .5rem 1.25rem;
+	border-left: 4px solid var(--accent);
+	color: var(--couleur-douce);
+}
+
+/* Alignements proposés par l'éditeur WordPress */
+.page-defaut-contenu .alignleft  { float: left;  margin: 0 1.5rem 1rem 0; }
+.page-defaut-contenu .alignright { float: right; margin: 0 0 1rem 1.5rem; }
+.page-defaut-contenu .aligncenter { display: block; margin: 0 auto 1rem; }
+
+.page-defaut-pages { margin-top: 1.5rem; }
+
+
+/* ==========================================================================
+   10. PIED DE PAGE (footer.php)
+   Tout est en flexbox (pas de grid).
+   ========================================================================== */
+
+.pied-site {
+	margin-top: 2rem;
+	border-top: 4px solid var(--accent);
+	color: #d9d9d9;
+	background: var(--couleur-principale);
+}
+
+.pied-contenu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2.5rem;
+	max-width: 1160px;
+	margin: auto;
+	padding: 3rem 1.5rem 2.5rem;
+}
+
+.pied-colonne { flex: 1 1 180px; }
+
+/* La colonne du logo est un peu plus large */
+.pied-colonne-marque { flex: 1.5 1 260px; }
+
+.pied-logo img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	max-height: 70px;
+	border-radius: .4rem;
+}
+
+.pied-colonne p {
+	margin: 1rem 0 0;
+	font-size: .9rem;
+	line-height: 1.6;
+}
+
+/* Titres des colonnes : petites capitales avec un trait de couleur */
+.pied-titre {
+	margin: 0 0 1rem;
+	padding-bottom: .6rem;
+	border-bottom: 2px solid var(--accent);
+	color: #fff;
+	font-size: .8rem;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	display: inline-block;
+}
+
+.pied-menu,
+.pied-liste {
+	display: flex;
+	flex-direction: column;
+	gap: .6rem;
+	margin: 0;
+	padding: 0;
+	font-size: .9rem;
+	list-style: none;
+}
+
+
+
+.pied-site a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.pied-site a:hover { color: var(--accent); text-decoration: underline; }
+
+.pied-site a:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+
+.pied-bouton {
+	display: inline-block;
+	margin-top: 1rem;
+	padding: .65rem 1.2rem;
+	border: 2px solid var(--accent);
+	border-radius: .25rem;
+	color: var(--couleur-principale) !important;
+	background: var(--accent);
+	font-size: .9rem;
+	font-weight: 700;
+}
+
+.pied-bouton:hover {
+	color: #fff !important;
+	background: transparent;
+	text-decoration: none !important;
+}
+
+/* --- Barre du bas : copyright et mentions légales --- */
+.pied-bas { border-top: 1px solid #ffffff26; }
+
+.pied-bas-contenu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem 1.5rem;
+	max-width: 1160px;
+	margin: auto;
+	padding: 1rem 1.5rem;
+	font-size: .8rem;
+}
+
+.pied-bas-contenu p { margin: 0; }
+

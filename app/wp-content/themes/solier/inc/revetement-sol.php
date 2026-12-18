@@ -24,7 +24,7 @@ function solier_sol_champs() {
 		// --- Bandeau du haut ---
 		'sec_bandeau'   => array('type' => 'section', 'label' => 'Bandeau du haut'),
 		'bandeau_titre' => array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Pose de revêtement de sol'),
-		'bandeau_texte' => array('type' => 'textarea', 'label' => 'Texte sous le titre', 'defaut' => "De la préparation des supports par ragréage jusqu'à la pose de plinthes et finitions, BK Sol assure la pose durable de tous vos revêtements de sol."),
+		'bandeau_texte' => array('type' => 'textarea', 'label' => 'Texte sous le titre', 'defaut' => "De la préparation des supports par ragréage jusqu'à la pose de plinthes et finitions, BS Sol assure la pose durable de tous vos revêtements de sol."),
 		'bandeau_image' => array('type' => 'image', 'label' => 'Image de fond (pleine largeur)', 'aide' => 'Facultatif. Sans image, le bandeau reste gris.'),
 
 		// --- Bloc 1 : texte à gauche, photo à droite, puces dessous ---
@@ -67,7 +67,7 @@ function solier_sol_champs() {
 	// --- Bloc du bas : appel à l'action ---
 	$champs['sec_cta']          = array('type' => 'section', 'label' => 'Bloc du bas « Appel à l\'action »');
 	$champs['cta_titre']        = array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Envie de changement ?');
-	$champs['cta_texte']        = array('type' => 'text', 'label' => 'Texte', 'defaut' => 'Contactez BK Sol pour échanger sur votre projet de revêtement de sol.');
+	$champs['cta_texte']        = array('type' => 'text', 'label' => 'Texte', 'defaut' => 'Contactez BS Sol pour échanger sur votre projet de revêtement de sol.');
 	$champs['cta_bouton_texte'] = array('type' => 'text', 'label' => 'Texte du bouton', 'defaut' => 'Envie de changement', 'aide' => 'Laissez vide pour masquer le bouton.');
 	$champs['cta_bouton_lien']  = array('type' => 'url', 'label' => 'Lien du bouton', 'defaut' => home_url('/contact/'), 'aide' => 'Exemple : /contact/');
 

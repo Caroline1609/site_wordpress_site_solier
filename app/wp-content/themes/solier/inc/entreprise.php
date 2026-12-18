@@ -24,15 +24,15 @@ function solier_entreprise_champs() {
 		// --- Bandeau du haut ---
 		'sec_bandeau'   => array('type' => 'section', 'label' => 'Bandeau du haut'),
 		'bandeau_titre' => array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Qui sommes-nous ?'),
-		'bandeau_texte' => array('type' => 'textarea', 'label' => 'Texte sous le titre', 'defaut' => "BK Sol à Pulversheim : un artisan Compagnon d'Alsace, Chargé de projet avec plus de 30 ans d'expérience pour tous vos projets de rénovation."),
+		'bandeau_texte' => array('type' => 'textarea', 'label' => 'Texte sous le titre', 'defaut' => "BS Sol à Pulversheim : un artisan Compagnon d'Alsace, Chargé de projet avec plus de 30 ans d'expérience pour tous vos projets de rénovation."),
 		'bandeau_image' => array('type' => 'image', 'label' => 'Image de fond (pleine largeur)', 'aide' => 'Facultatif. Sans image, le bandeau reste gris.'),
 
 		// --- Présentation : photo à gauche, texte à droite ---
 		'sec_presentation'   => array('type' => 'section', 'label' => 'Bloc « Présentation de l\'artisan »'),
 		'presentation_image' => array('type' => 'image', 'label' => 'Photo portrait', 'aide' => 'Facultatif. Sans photo, le texte prend toute la largeur.'),
-		'presentation_image_alt' => array('type' => 'text', 'label' => 'Description de la photo', 'defaut' => 'Fondateur de BK Sol en situation de chantier', 'aide' => 'Lue par les lecteurs d\'écran (accessibilité).'),
+		'presentation_image_alt' => array('type' => 'text', 'label' => 'Description de la photo', 'defaut' => 'Fondateur de BS Sol en situation de chantier', 'aide' => 'Lue par les lecteurs d\'écran (accessibilité).'),
 		'presentation_titre' => array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Un artisan indépendant, une exigence de finition'),
-		'presentation_texte' => array('type' => 'textarea', 'label' => 'Texte', 'lignes' => 8, 'aide' => 'Une ligne vide = un nouveau paragraphe. Entrée = retour à la ligne.', 'defaut' => "Fondée par un maître solier qualifié, BK Sol accompagne les particuliers, architectes et commerces dans leurs travaux d'aménagement intérieur : pose de sols, revêtements muraux, isolation et pose de cloisons.\n\nChoisir une micro-entreprise artisanale, c'est s'assurer d'avoir un seul interlocuteur impliqué sur votre chantier, de l'étude technique jusqu'à la livraison finale."),
+		'presentation_texte' => array('type' => 'textarea', 'label' => 'Texte', 'lignes' => 8, 'aide' => 'Une ligne vide = un nouveau paragraphe. Entrée = retour à la ligne.', 'defaut' => "Fondée par un maître solier qualifié, BS Sol accompagne les particuliers, architectes et commerces dans leurs travaux d'aménagement intérieur : pose de sols, revêtements muraux, isolation et pose de cloisons.\n\nChoisir une micro-entreprise artisanale, c'est s'assurer d'avoir un seul interlocuteur impliqué sur votre chantier, de l'étude technique jusqu'à la livraison finale."),
 	);
 
 	// --- Les 3 chiffres sous le texte (même champs : on utilise une boucle) ---

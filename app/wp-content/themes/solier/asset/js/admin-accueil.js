@@ -4,13 +4,13 @@
 	window.solierSelecteurImage = true;
 
 	document.addEventListener('click', function (e) {
-		var choisir = e.target.closest('.solier-image-choisir');
-		var retirer = e.target.closest('.solier-image-retirer');
+		const choisir = e.target.closest('.solier-image-choisir');
+		const retirer = e.target.closest('.solier-image-retirer');
 		if (!choisir && !retirer) return;
 
-		var bloc = e.target.closest('.solier-image');
-		var champ = bloc.querySelector('input[type="hidden"]');   // contient l'ID de l'image
-		var apercu = bloc.querySelector('.solier-image-apercu');
+		const bloc = e.target.closest('.solier-image');
+		const champ = bloc.querySelector('input[type="hidden"]');   // contient l'ID de l'image
+		const apercu = bloc.querySelector('.solier-image-apercu');
 
 		if (retirer) {
 			champ.value = '';
@@ -19,7 +19,7 @@
 		}
 
 		// Ouvre la médiathèque de WordPress
-		var cadre = wp.media({
+		const cadre = wp.media({
 			title: 'Choisir une image',
 			button: { text: 'Utiliser cette image' },
 			library: { type: 'image' },
@@ -27,11 +27,11 @@
 		});
 
 		cadre.on('select', function () {
-			var image = cadre.state().get('selection').first().toJSON();
+			const image = cadre.state().get('selection').first().toJSON();
 			champ.value = image.id;
 
-			var url = (image.sizes && image.sizes.thumbnail) ? image.sizes.thumbnail.url : image.url;
-			var img = document.createElement('img');
+			const url = (image.sizes && image.sizes.thumbnail) ? image.sizes.thumbnail.url : image.url;
+			const img = document.createElement('img');
 			img.src = url;
 			img.alt = '';
 			apercu.innerHTML = '';
