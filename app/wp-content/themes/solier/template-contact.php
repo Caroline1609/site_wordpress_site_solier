@@ -28,31 +28,31 @@ $engagements = array_filter(array_map('trim', explode("\n", solier_contact('eng_
 <main id="main-content" class="page-contact">
 
 	<!-- Bandeau du haut -->
-	<section class="contact-bandeau"<?php if ($image_url) : ?> style="background-image: url('<?php echo esc_url($image_url); ?>');"<?php endif; ?>>
-		<div class="contact-bandeau-texte">
+	<section class="bandeau"<?php if ($image_url) : ?> style="background-image: url('<?php echo esc_url($image_url); ?>');"<?php endif; ?>>
+		<div class="bandeau-texte">
 			<h1><?php echo esc_html(solier_contact('bandeau_titre')); ?></h1>
 			<p><?php echo solier_texte_lignes(solier_contact('bandeau_texte')); ?></p>
 		</div>
 	</section>
 
 	<!-- Corps : coordonnées à gauche, formulaire à droite -->
-	<div class="contact-corps">
+	<div class="conteneur contact-corps">
 
 		<div class="contact-colonne">
-			<section class="contact-carte">
+			<section class="carte">
 				<h2><?php echo esc_html(solier_contact('coord_titre')); ?></h2>
 				<p class="contact-texte-doux"><?php echo solier_texte_lignes(solier_contact('coord_texte')); ?></p>
 
 				<?php if (solier_contact('adresse')) : ?>
 					<div class="contact-coordonnee">
-						<span class="contact-coordonnee-nom"><?php esc_html_e('Adresse', 'solier'); ?></span>
+						<span class="etiquette"><?php esc_html_e('Adresse', 'solier'); ?></span>
 						<strong><?php echo solier_texte_lignes(solier_contact('adresse')); ?></strong>
 					</div>
 				<?php endif; ?>
 
 				<?php if ($telephone) : ?>
 					<div class="contact-coordonnee">
-						<span class="contact-coordonnee-nom"><?php esc_html_e('Téléphone', 'solier'); ?></span>
+						<span class="etiquette"><?php esc_html_e('Téléphone', 'solier'); ?></span>
 						<a href="tel:<?php echo esc_attr($telephone_lien); ?>"><?php echo esc_html($telephone); ?></a>
 						<small><?php echo esc_html(solier_contact('tel_horaires')); ?></small>
 					</div>
@@ -60,20 +60,20 @@ $engagements = array_filter(array_map('trim', explode("\n", solier_contact('eng_
 
 				<?php if ($email) : ?>
 					<div class="contact-coordonnee">
-						<span class="contact-coordonnee-nom"><?php esc_html_e('E-mail', 'solier'); ?></span>
+						<span class="etiquette"><?php esc_html_e('E-mail', 'solier'); ?></span>
 						<a href="mailto:<?php echo esc_attr($email); ?>"><?php echo esc_html($email); ?></a>
 						<small><?php echo esc_html(solier_contact('email_note')); ?></small>
 					</div>
 				<?php endif; ?>
 
 				<div class="contact-coordonnee">
-					<span class="contact-coordonnee-nom"><?php esc_html_e("Zone d'intervention", 'solier'); ?></span>
+					<span class="etiquette"><?php esc_html_e("Zone d'intervention", 'solier'); ?></span>
 					<strong><?php echo esc_html(solier_contact('zone')); ?></strong>
 					<small><?php echo esc_html(solier_contact('zone_note')); ?></small>
 				</div>
 			</section>
 
-			<section class="contact-carte contact-carte-douce">
+			<section class="carte carte-douce">
 				<h2><?php echo esc_html(solier_contact('eng_titre')); ?></h2>
 				<ul class="contact-engagements">
 					<?php foreach ($engagements as $engagement) : ?>
@@ -83,7 +83,7 @@ $engagements = array_filter(array_map('trim', explode("\n", solier_contact('eng_
 			</section>
 		</div>
 
-		<section class="contact-carte contact-formulaire">
+		<section class="carte contact-formulaire">
 			<h2><?php echo esc_html(solier_contact('form_titre')); ?></h2>
 			<p class="contact-texte-doux"><?php echo esc_html(solier_contact('form_texte')); ?></p>
 
@@ -101,14 +101,14 @@ $engagements = array_filter(array_map('trim', explode("\n", solier_contact('eng_
 	</div>
 
 	<!-- Les 3 étapes -->
-	<section class="contact-etapes">
-		<div class="contact-etapes-contenu">
-			<h2><?php echo esc_html(solier_contact('etapes_titre')); ?></h2>
+	<section class="section section-grise">
+		<div class="conteneur">
+			<h2 class="titre-liste"><?php echo esc_html(solier_contact('etapes_titre')); ?></h2>
 
-			<div class="contact-etapes-liste">
+			<div class="cartes">
 				<?php for ($i = 1; $i <= 3; $i++) : ?>
-					<div class="contact-etape">
-						<p class="contact-etape-label"><?php echo esc_html(solier_contact("etape{$i}_label")); ?></p>
+					<div class="carte">
+						<p class="etiquette"><?php echo esc_html(solier_contact("etape{$i}_label")); ?></p>
 						<h3><?php echo esc_html(solier_contact("etape{$i}_titre")); ?></h3>
 						<p><?php echo solier_texte_lignes(solier_contact("etape{$i}_texte")); ?></p>
 					</div>

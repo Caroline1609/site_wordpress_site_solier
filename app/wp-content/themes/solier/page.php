@@ -3,9 +3,9 @@
  * Modèle par défaut des pages.
  *
  * WordPress l'utilise pour toute page qui n'a PAS de modèle choisi
- * (Accueil, Contact, Entreprise, Revêtement de sol et Peinture ont chacune leur propre modèle).
+ * (Accueil, Contact, Entreprise, Revêtement de sol, Revêtement mural, Peinture et Chantiers ont chacune leur propre modèle).
  * Le titre s'affiche dans un bandeau, puis le contenu écrit dans l'éditeur WordPress.
- * Le bandeau réutilise le style de la page Revêtement de sol (classes sol-...).
+ * Le bandeau et la section utilisent les composants communs de style.css (section 4).
  *
  * @package Solier
  */
@@ -17,14 +17,14 @@ get_header();
 	<?php while (have_posts()) : the_post(); ?>
 
 		<!-- Bandeau du haut : le titre de la page -->
-		<section class="sol-bandeau">
-			<div class="sol-bandeau-texte">
+		<section class="bandeau">
+			<div class="bandeau-texte">
 				<h1><?php the_title(); ?></h1>
 			</div>
 		</section>
 
 		<!-- Contenu écrit dans l'éditeur WordPress -->
-		<section class="sol-bloc">
+		<section class="section">
 			<div class="page-defaut-contenu">
 				<?php
 				the_content();

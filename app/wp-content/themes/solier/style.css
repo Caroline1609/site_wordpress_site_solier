@@ -13,6 +13,7 @@ Version: 1.1.0
 	--bordure: #e2e2e2;           /* traits fins */
 	--focus: #e6a700;             /* contour au clavier (accessibilité) */
 	--accent: #e6a700;            /* ligne de couleur sous le header, soulignement des liens */
+	--police-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;   /* petites étiquettes */
 }
 
 
@@ -25,6 +26,12 @@ Version: 1.1.0
 *::before,
 *::after {
 	box-sizing: border-box;
+}
+
+/* Contour visible quand on navigue au clavier (accessibilité) : valable pour tout le site */
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
 }
 
 
@@ -95,23 +102,6 @@ Version: 1.1.0
 	flex-direction: column;
 	align-items: center;
 	gap: .4rem;
-}
-
-.bouton-rdv {
-	padding: .8rem 1.4rem;
-	border: 2px solid var(--couleur-principale);
-	border-radius: .4rem;
-	color: #fff;
-	background: var(--couleur-principale);
-	font-weight: 700;
-	text-decoration: none;
-	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.bouton-rdv:hover {
-	border-color: var(--accent);
-	color: var(--couleur-principale);
-	background: var(--accent);
 }
 
 .telephone {
@@ -253,39 +243,61 @@ Version: 1.1.0
 	background: #fff;
 }
 
-/* --- Contour visible quand on navigue au clavier --- */
-.entete-site a:focus-visible,
-.entete-site button:focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 3px;
-}
-
 
 /* ==========================================================================
-   4. PAGE CONTACT (template-contact.php)
+   4. COMPOSANTS COMMUNS
+   Des "briques" réutilisées par TOUTES les pages. Pour changer l'aspect des
+   boutons, des cartes ou des bandeaux du site : on modifie ici, une seule fois.
+   Les sections 5 et suivantes ne contiennent que ce qui est propre à une page.
    ========================================================================== */
 
-/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
-.contact-bandeau {
+/* --- Largeur maximale du contenu, centré dans la page --- */
+.conteneur {
+	max-width: 1160px;
+	margin: auto;
+}
+
+/* --- Section : une bande de page (marges en haut et en bas) --- */
+.section { padding: 3rem 1.5rem; }
+
+/* Version à fond gris, séparée de la précédente par un trait fin */
+.section-grise {
+	border-top: 1px solid var(--bordure);
+	background: var(--fond-doux);
+}
+
+.section h2 {
+	margin: 0 0 1rem;
+	font-size: 1.5rem;
+	line-height: 1.3;
+}
+
+/* Titre plus petit, placé au-dessus d'une rangée de cartes */
+.section .titre-liste {
+	margin-bottom: 1.5rem;
+	font-size: 1.15rem;
+}
+
+/* --- Bandeau du haut : gris, ou image choisie dans l'admin ---
+   Sa hauteur se règle avec --bandeau-hauteur (voir "main" de chaque page) */
+.bandeau {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	/* Hauteur du bandeau : s'adapte à la largeur de l'écran (mini 300px, maxi 520px)
-	   pour qu'on voie une plus grande partie de l'image */
-	min-height: clamp(300px, 35vw, 520px);
+	min-height: var(--bandeau-hauteur, clamp(260px, 30vw, 420px));
 	padding: 2rem 1.5rem;
 	background: var(--bordure) center / cover no-repeat;
 }
 
 /* Cadre blanc semi-transparent : le texte reste lisible sur une image */
-.contact-bandeau-texte {
+.bandeau-texte {
 	max-width: 640px;
 	padding: 1.5rem 2rem;
 	text-align: center;
 	background: #ffffffd9;
 }
 
-.contact-bandeau h1 {
+.bandeau h1 {
 	display: inline-block;
 	margin: 0 0 1rem;
 	padding: .6rem 1rem;
@@ -296,19 +308,166 @@ Version: 1.1.0
 	letter-spacing: .03em;
 }
 
-.contact-bandeau p {
+.bandeau p {
 	margin: 0;
 	color: var(--couleur-douce);
 }
 
-/* --- Corps : colonne de cartes à gauche, formulaire à droite --- */
+/* --- Petite étiquette en capitales (au-dessus d'un titre) --- */
+.etiquette {
+	display: block;
+	margin: 0 0 .75rem;
+	color: var(--couleur-douce);
+	font-family: var(--police-mono);
+	font-size: .7rem;
+	text-transform: uppercase;
+	letter-spacing: .05em;
+}
+
+/* --- Boutons : foncé (par défaut) ou avec contour (.bouton-contour en plus).
+       Le bouton "Envoyer" de Contact Form 7 a le même style --- */
+.bouton,
+.wpcf7-submit {
+	display: inline-block;
+	padding: .75rem 1.4rem;
+	border: 2px solid var(--couleur-principale);
+	border-radius: .3rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	font: inherit;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.bouton:hover,
+.wpcf7-submit:hover {
+	border-color: var(--accent);
+	color: var(--couleur-principale);
+	background: var(--accent);
+}
+
+.bouton-contour {
+	color: var(--couleur-principale);
+	background: #fff;
+}
+
+/* --- Cartes : un cadre blanc avec une fine bordure ---
+   .cartes = la rangée, .carte = chaque cadre.
+   Largeur mini d'une carte : --carte-largeur (220px par défaut) */
+.carte {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--bordure);
+	border-radius: .3rem;
+	background: #fff;
+}
+
+.carte-douce { background: var(--fond-doux); }
+
+.cartes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.cartes > .carte { flex: 1 1 var(--carte-largeur, 220px); }
+
+.cartes h3 {
+	margin: 0 0 .4rem;
+	font-size: 1rem;
+}
+
+/* Texte de la carte (sauf l'étiquette, qui a son propre style) */
+.cartes p:not(.etiquette) {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+/* --- Duo : texte d'un côté, photo de l'autre (flexbox) ---
+   Pour mettre la photo à gauche, on la place avant le texte dans le HTML */
+.duo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2.5rem;
+}
+
+.duo-texte { flex: 1.2 1 380px; }
+
+.duo-image { flex: 1 1 320px; }
+
+.duo-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: .4rem;
+}
+
+.duo-texte p:not(.etiquette) {
+	margin: 0 0 1rem;
+	color: var(--couleur-douce);
+}
+
+.duo-texte .bouton { margin-top: .5rem; }
+
+.duo-texte .cartes { margin-top: 1.5rem; }
+
+/* Sans photo : le texte garde une largeur de lecture confortable */
+.duo-sans-image .duo-texte { max-width: 760px; }
+
+/* --- Emplacement gris quand aucune image n'a été choisie --- */
+.image-vide {
+	width: 100%;
+	height: 200px;
+	border: 1px dashed #b5b5b5;
+	background: var(--fond-doux);
+}
+
+.image-vide-grand { height: 320px; }
+
+/* --- Appel à l'action : cadre avec texte à gauche, bouton à droite --- */
+.cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem 2rem;
+	padding: 1.5rem 2rem;
+	border: 2px solid var(--couleur-principale);
+	background: #fff;
+}
+
+.cta-texte { flex: 1 1 280px; }
+
+.cta h2 {
+	margin: 0 0 .4rem;
+	font-size: 1.1rem;
+	text-transform: uppercase;
+}
+
+.cta p {
+	margin: 0;
+	color: var(--couleur-douce);
+	font-size: .9rem;
+}
+
+.cta .bouton { flex: 0 0 auto; }
+
+
+/* ==========================================================================
+   5. PAGE CONTACT (template-contact.php)
+   ========================================================================== */
+
+.page-contact { --bandeau-hauteur: clamp(300px, 35vw, 520px); }
+
+/* Corps : colonne de cartes à gauche, formulaire à droite */
 .contact-corps {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: flex-start;
 	gap: 1.5rem;
-	max-width: 1160px;
-	margin: auto;
 	padding: 2.5rem 1.5rem;
 }
 
@@ -321,17 +480,7 @@ Version: 1.1.0
 
 .contact-formulaire { flex: 2 1 420px; }
 
-/* Une "carte" = un cadre blanc avec une fine bordure */
-.contact-carte {
-	padding: 1.25rem;
-	border: 1px solid var(--bordure);
-	border-radius: .4rem;
-	background: #fff;
-}
-
-.contact-carte-douce { background: var(--fond-doux); }
-
-.contact-carte h2 {
+.contact-corps h2 {
 	margin: 0 0 .5rem;
 	font-size: 1.1rem;
 }
@@ -344,21 +493,14 @@ Version: 1.1.0
 	font-size: .9rem;
 }
 
-/* --- Coordonnées : nom en petit, valeur en gras, note en dessous --- */
+/* Coordonnées : nom en petit (.etiquette), valeur en gras, note en dessous */
 .contact-coordonnee {
 	margin-top: 1rem;
 	padding-top: 1rem;
 	border-top: 1px solid var(--bordure);
 }
 
-.contact-coordonnee-nom {
-	display: block;
-	margin-bottom: .2rem;
-	color: var(--couleur-douce);
-	font-size: .75rem;
-	text-transform: uppercase;
-	letter-spacing: .05em;
-}
+.contact-coordonnee .etiquette { margin-bottom: .2rem; }
 
 .contact-coordonnee a {
 	color: inherit;
@@ -377,56 +519,6 @@ Version: 1.1.0
 }
 
 .contact-engagements li + li { margin-top: .5rem; }
-
-/* --- Les 3 étapes du bas --- */
-.contact-etapes {
-	padding: 2rem 1.5rem 3rem;
-	border-top: 1px solid var(--bordure);
-	background: var(--fond-doux);
-}
-
-.contact-etapes-contenu {
-	max-width: 1160px;
-	margin: auto;
-}
-
-.contact-etapes h2 {
-	margin: 0 0 1rem;
-	font-size: 1.1rem;
-}
-
-.contact-etapes-liste {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-
-.contact-etape {
-	flex: 1 1 220px;
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--bordure);
-	border-radius: .4rem;
-	background: #fff;
-}
-
-.contact-etape-label {
-	margin: 0 0 .5rem;
-	color: var(--couleur-douce);
-	font-size: .75rem;
-	text-transform: uppercase;
-	letter-spacing: .05em;
-}
-
-.contact-etape h3 {
-	margin: 0 0 .35rem;
-	font-size: 1rem;
-}
-
-.contact-etape p:last-child {
-	margin: 0;
-	color: var(--couleur-douce);
-	font-size: .9rem;
-}
 
 /* --- Formulaire Contact Form 7 (le plugin fabrique le HTML, on le met en forme) --- */
 .contact-formulaire .wpcf7-form-control-wrap { display: block; }
@@ -464,87 +556,13 @@ Version: 1.1.0
 
 .contact-formulaire .champs-ligne > label { flex: 1 1 14rem; }
 
-.contact-formulaire .wpcf7-submit {
-	padding: .7rem 1.4rem;
-	border: 2px solid var(--couleur-principale);
-	border-radius: .4rem;
-	color: #fff;
-	background: var(--couleur-principale);
-	font: inherit;
-	font-weight: 700;
-	cursor: pointer;
-	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.contact-formulaire .wpcf7-submit:hover {
-	border-color: var(--accent);
-	color: var(--couleur-principale);
-	background: var(--accent);
-}
-
-/* Contour visible au clavier (accessibilité) */
-.contact-formulaire :focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 2px;
-}
-
 
 /* ==========================================================================
-   5. PAGE ACCUEIL (template-accueil.php)
-   Tout est en flexbox (pas de grid).
+   6. PAGE ACCUEIL (template-accueil.php)
+   Le bandeau d'accueil est différent des autres pages (voile + boutons).
    ========================================================================== */
 
-/* Petite étiquette en capitales (au-dessus des titres) */
-.accueil-etiquette {
-	margin: 0 0 .75rem;
-	color: var(--couleur-douce);
-	font-size: .75rem;
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
-
-/* Emplacement gris quand aucune image n'a été choisie */
-.accueil-vide {
-	width: 100%;
-	height: 200px;
-	border: 1px dashed #b5b5b5;
-	background: var(--fond-doux);
-}
-
-.accueil-vide-grand { height: 320px; }
-
-/* --- Boutons : foncé (par défaut) ou avec contour --- */
-.accueil-bouton {
-	display: inline-block;
-	padding: .75rem 1.4rem;
-	border: 2px solid var(--couleur-principale);
-	border-radius: .25rem;
-	color: #fff;
-	background: var(--couleur-principale);
-	font-size: .95rem;
-	font-weight: 700;
-	text-decoration: none;
-	transition: background-color .2s ease, color .2s ease, border-color .2s ease;
-}
-
-.accueil-bouton:hover {
-	border-color: var(--accent);
-	color: var(--couleur-principale);
-	background: var(--accent);
-}
-
-.accueil-bouton-contour {
-	color: var(--couleur-principale);
-	background: #fff;
-}
-
-.accueil-bouton:focus-visible,
-.accueil-carte a:focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 3px;
-}
-
-/* --- 1. Bandeau du haut : gris clair, ou image choisie dans l'admin --- */
+/* --- 1. Bandeau du haut --- */
 .accueil-bandeau {
 	position: relative;
 	display: flex;
@@ -608,12 +626,6 @@ Version: 1.1.0
 .accueil-infos li::before { content: "/ "; }
 
 /* --- 2. Prestations : titre à gauche, texte à droite, puis 4 cartes --- */
-.accueil-section {
-	max-width: 1160px;
-	margin: auto;
-	padding: 3.5rem 1.5rem;
-}
-
 .accueil-section-entete {
 	display: flex;
 	flex-wrap: wrap;
@@ -625,11 +637,8 @@ Version: 1.1.0
 
 .accueil-section-titre { flex: 1 1 380px; }
 
-.accueil-section h2,
-.accueil-presentation h2,
-.accueil-rdv h2 {
+.accueil-section h2 {
 	margin: 0;
-	font-size: 1.5rem;
 	line-height: 1.25;
 	text-transform: uppercase;
 }
@@ -641,21 +650,12 @@ Version: 1.1.0
 	font-size: .9rem;
 }
 
-.accueil-cartes {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1.25rem;
-}
-
+/* Une carte de l'accueil = image + texte + lien, empilés */
 .accueil-carte {
-	flex: 1 1 220px;
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
 	padding: 1rem;
-	border: 1px solid var(--bordure);
-	border-radius: .25rem;
-	background: #fff;
 }
 
 .accueil-carte img {
@@ -665,7 +665,7 @@ Version: 1.1.0
 	object-fit: cover;   /* l'image remplit le cadre sans être déformée */
 }
 
-.accueil-carte .accueil-vide { height: 160px; }
+.accueil-carte .image-vide { height: 160px; }
 
 .accueil-carte-texte { flex: 1; }
 
@@ -675,157 +675,20 @@ Version: 1.1.0
 	text-transform: uppercase;
 }
 
-.accueil-carte p {
-	margin: 0 0 1rem;
-	color: var(--couleur-douce);
-	font-size: .9rem;
-}
-
 .accueil-carte a {
+	display: inline-block;
+	margin-top: 1rem;
 	color: var(--couleur-principale);
 	font-size: .9rem;
 	font-weight: 700;
 }
 
-/* --- 3. Qui sommes-nous : photo à gauche, texte à droite --- */
-.accueil-presentation {
-	padding: 3.5rem 1.5rem;
-	border-top: 1px solid var(--bordure);
-	background: #fafafa;
-}
-
-.accueil-presentation-contenu {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2.5rem;
-	max-width: 1160px;
-	margin: auto;
-}
-
-.accueil-presentation-image { flex: 1 1 320px; }
-
-.accueil-presentation-image img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: .25rem;
-}
-
-.accueil-presentation-texte { flex: 1 1 320px; }
-
-.accueil-presentation-texte p { margin: 0 0 1rem; }
-
-.accueil-presentation-texte .accueil-etiquette { margin-bottom: .75rem; }
-
-.accueil-presentation h2 {
-	margin-bottom: 1rem;
-	text-transform: none;
-}
-
-.accueil-presentation .accueil-bouton { margin-top: .5rem; }
-
-/* --- 4. Bandeau rendez-vous : cadre avec texte à gauche, bouton à droite --- */
-.accueil-rdv {
-	max-width: 1160px;
-	margin: auto;
-	padding: 3rem 1.5rem 4rem;
-}
-
-.accueil-rdv-contenu {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1.25rem 2rem;
-	padding: 1.75rem 2rem;
-	border: 2px solid var(--couleur-principale);
-	background: #fff;
-}
-
-.accueil-rdv h2 { font-size: 1.1rem; }
-
-.accueil-rdv-texte p {
-	margin: .5rem 0 0;
-	color: var(--couleur-douce);
-	font-size: .9rem;
-}
-
 
 /* ==========================================================================
-   6. PAGE ENTREPRISE (template-entreprise.php)
+   7. PAGE ENTREPRISE (template-entreprise.php)
    ========================================================================== */
 
-/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
-.entreprise-bandeau {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 220px;
-	padding: 2rem 1.5rem;
-	background: var(--bordure) center / cover no-repeat;
-}
-
-/* Cadre blanc semi-transparent : le texte reste lisible sur une image */
-.entreprise-bandeau-texte {
-	max-width: 640px;
-	padding: 1.5rem 2rem;
-	text-align: center;
-	background: #ffffffd9;
-}
-
-.entreprise-bandeau h1 {
-	display: inline-block;
-	margin: 0 0 1rem;
-	padding: .6rem 1rem;
-	border-top: 1px solid var(--couleur-principale);
-	border-bottom: 1px solid var(--couleur-principale);
-	font-size: 1.8rem;
-	text-transform: uppercase;
-	letter-spacing: .03em;
-}
-
-.entreprise-bandeau p {
-	margin: 0;
-	color: var(--couleur-douce);
-}
-
-/* --- Présentation : photo à gauche, texte à droite --- */
-.entreprise-presentation {
-	padding: 3rem 1.5rem;
-	background: #fff;
-}
-
-.entreprise-presentation-contenu {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2rem;
-	max-width: 1160px;
-	margin: auto;
-}
-
-.entreprise-photo { flex: 1 1 280px; }
-
-.entreprise-photo img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: .4rem;
-}
-
-.entreprise-presentation-texte { flex: 1.4 1 380px; }
-
-.entreprise-presentation h2 {
-	margin: 0 0 1rem;
-	font-size: 1.5rem;
-	line-height: 1.3;
-}
-
-.entreprise-presentation-texte p {
-	margin: 0 0 1rem;
-	color: var(--couleur-douce);
-}
+.page-entreprise { --bandeau-hauteur: 220px; }
 
 /* --- Les 3 chiffres : valeur en police "machine", texte en dessous --- */
 .entreprise-chiffres {
@@ -844,7 +707,7 @@ Version: 1.1.0
 }
 
 .entreprise-chiffre strong {
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-family: var(--police-mono);
 	font-size: 1.1rem;
 }
 
@@ -853,149 +716,17 @@ Version: 1.1.0
 	font-size: .8rem;
 }
 
-/* --- Méthode de travail : 3 cartes --- */
-.entreprise-methode {
-	padding: 3rem 1.5rem;
-	border-top: 1px solid var(--bordure);
-	background: var(--fond-doux);
-}
-
-.entreprise-methode-contenu {
-	max-width: 1160px;
-	margin: auto;
-}
-
-.entreprise-methode h2 {
-	margin: 0 0 1.5rem;
-	font-size: 1.2rem;
-}
-
-.entreprise-etapes {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-
-.entreprise-etape {
-	flex: 1 1 220px;
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--bordure);
-	background: #fff;
-}
-
-.entreprise-etape-label {
-	margin: 0 0 .75rem;
-	color: var(--couleur-douce);
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: .7rem;
-	text-transform: uppercase;
-	letter-spacing: .05em;
-}
-
-.entreprise-etape h3 {
-	margin: 0 0 .5rem;
-	font-size: 1rem;
-}
-
-.entreprise-etape p:last-child {
-	margin: 0;
-	color: var(--couleur-douce);
-	font-size: .9rem;
-}
 
 /* ==========================================================================
-   7. PAGE REVÊTEMENT DE SOL (template-revetement-sol.php)
+   8. PAGES REVÊTEMENT DE SOL, REVÊTEMENT MURAL ET PEINTURE
+   Elles n'utilisent presque que les composants communs (section 4).
    ========================================================================== */
 
-/* --- Bandeau du haut : gris, ou image choisie dans l'admin --- */
-.sol-bandeau {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: clamp(260px, 30vw, 420px);
-	padding: 2rem 1.5rem;
-	background: var(--bordure) center / cover no-repeat;
-}
+/* Peinture : 2 cartes par ligne (1 seule sur téléphone, voir responsive.css) */
+.page-peinture { --carte-largeur: 320px; }
 
-/* Cadre blanc semi-transparent : le texte reste lisible sur une image */
-.sol-bandeau-texte {
-	max-width: 640px;
-	padding: 1.5rem 2rem;
-	text-align: center;
-	background: #ffffffd9;
-}
-
-.sol-bandeau h1 {
-	display: inline-block;
-	margin: 0 0 1rem;
-	padding: .6rem 1rem;
-	border-top: 1px solid var(--couleur-principale);
-	border-bottom: 1px solid var(--couleur-principale);
-	font-size: 1.8rem;
-	text-transform: uppercase;
-	letter-spacing: .03em;
-}
-
-.sol-bandeau p {
-	margin: 0;
-	color: var(--couleur-douce);
-}
-
-/* --- Blocs texte + photo (le bloc 2 est en gris et inversé) --- */
-.sol-bloc {
-	padding: 3rem 1.5rem;
-	background: #fff;
-}
-
-.sol-bloc-gris {
-	border-top: 1px solid var(--bordure);
-	background: var(--fond-doux);
-}
-
-.sol-bloc-contenu {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 2.5rem;
-	max-width: 1160px;
-	margin: auto;
-}
-
-.sol-bloc-texte { flex: 1.2 1 380px; }
-
-.sol-photo { flex: 1 1 320px; }
-
-.sol-photo img {
-	display: block;
-	width: 100%;
-	height: auto;
-	border-radius: .4rem;
-}
-
-/* Sans photo : le texte garde une largeur de lecture confortable */
-.sol-bloc-sans-photo .sol-bloc-texte { max-width: 760px; }
-
-.sol-label {
-	margin: 0 0 .75rem;
-	color: var(--couleur-douce);
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: .7rem;
-	text-transform: uppercase;
-	letter-spacing: .05em;
-}
-
-.sol-bloc h2 {
-	margin: 0 0 1rem;
-	font-size: 1.5rem;
-	line-height: 1.3;
-}
-
-.sol-bloc-texte p {
-	margin: 0 0 1rem;
-	color: var(--couleur-douce);
-}
-
-.sol-bloc-texte .sol-label { margin-bottom: .75rem; }
+/* Revêtement mural : 4 cartes en 2 x 2 (1 seule par ligne sur téléphone) */
+.page-mural { --carte-largeur: min(100%, 420px); }
 
 /* --- Puces (Moquette, Sol PVC...) --- */
 .sol-puces {
@@ -1013,143 +744,76 @@ Version: 1.1.0
 	padding: .5rem .75rem;
 	border: 1px solid var(--bordure);
 	background: #fff;
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-family: var(--police-mono);
 	font-size: .8rem;
 	text-align: center;
 }
 
-/* --- 2 petites cartes (matières synthétiques / naturelles) --- */
-.sol-cartes {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1rem;
-	margin-top: 1.5rem;
-}
-
-.sol-carte {
-	flex: 1 1 200px;
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--bordure);
-	background: #fff;
-}
-
-.sol-carte h3 {
-	margin: 0 0 .5rem;
-	color: var(--couleur-douce);
-	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: .7rem;
-	text-transform: uppercase;
-	letter-spacing: .05em;
-}
-
-.sol-carte p {
-	margin: 0;
-	font-size: .9rem;
-}
-
-/* --- Bloc du bas : appel à l'action --- */
-.sol-cta { padding: 3rem 1.5rem; }
-
-.sol-cta-contenu {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 1.5rem;
-	max-width: 1160px;
-	margin: auto;
-	padding: 1.5rem 2rem;
-	border: 2px solid var(--couleur-principale);
-}
-
-.sol-cta-texte { flex: 1 1 280px; }
-
-.sol-cta h2 {
-	margin: 0 0 .4rem;
-	font-size: 1.1rem;
-	text-transform: uppercase;
-}
-
-.sol-cta p {
-	margin: 0;
-	color: var(--couleur-douce);
-	font-size: .9rem;
-}
-
-.sol-bouton {
-	flex: 0 0 auto;
-	padding: .8rem 1.4rem;
-	border: 2px solid var(--couleur-principale);
-	border-radius: .4rem;
-	color: #fff;
-	background: var(--couleur-principale);
-	font-weight: 700;
-	text-decoration: none;
-	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
-}
-
-.sol-bouton:hover {
-	border-color: var(--accent);
-	color: var(--couleur-principale);
-	background: var(--accent);
-}
-
-.sol-bouton:focus-visible,
-.sol-bloc a:focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 3px;
-}
 
 /* ==========================================================================
-   8. PAGE PEINTURE (template-peinture.php)
-   Le bandeau, le bloc texte + photo et le bloc du bas utilisent le style
-   de la page Revêtement de sol (section 7). Ici : seulement les 4 cartes.
+   9. PAGE CHANTIERS RÉALISÉS (template-chantiers.php)
+   Bandeau, section, cartes et bloc du bas viennent des composants communs (section 4).
    ========================================================================== */
 
-.peinture-prestations {
-	max-width: 1160px;
-	margin: auto;
+.page-chantiers {
+	--bandeau-hauteur: 220px;
+	--carte-largeur: min(100%, 420px);   /* 2 chantiers par ligne sur ordinateur, 1 sur téléphone */
 }
 
-.peinture-prestations h2 {
-	margin: 0 0 1.5rem;
-	font-size: 1.15rem;
-}
-
-/* 2 cartes par ligne, 1 seule sur petit écran */
-.peinture-cartes {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-
-.peinture-carte {
-	flex: 1 1 320px;
-	padding: 1rem 1.25rem;
-	border: 1px solid var(--bordure);
-	background: #fff;
-}
-
-.peinture-carte .sol-label {
-	margin: 0 0 .75rem;
-	font-size: .65rem;
-}
-
-.peinture-carte h3 {
-	margin: 0 0 .4rem;
-	font-size: 1rem;
-}
-
-.peinture-carte p:last-child {
-	margin: 0;
+.chantiers-intro {
+	max-width: 680px;
+	margin: 0 0 2rem;
 	color: var(--couleur-douce);
-	font-size: .85rem;
 }
+
+/* --- Les deux photos « Avant » et « Après » côte à côte --- */
+.chantier-photos {
+	display: flex;
+	gap: .75rem;
+	margin-bottom: 1.25rem;
+}
+
+.chantier-photo {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+}
+
+.chantier-photo img,
+.chantier-photo .image-vide {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;   /* la photo remplit le cadre sans être déformée */
+	border-radius: .3rem;
+}
+
+/* Petite étiquette AVANT / APRÈS au-dessus de la photo */
+.chantier-tag {
+	display: inline-block;
+	margin-bottom: .4rem;
+	padding: .15rem .5rem;
+	border: 1px solid var(--bordure);
+	background: var(--fond-doux);
+	font-family: var(--police-mono);
+	font-size: .65rem;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.chantier-tag-apres {
+	border-color: var(--couleur-principale);
+	color: #fff;
+	background: var(--couleur-principale);
+}
+
+.chantier .etiquette { margin-bottom: .4rem; }
 
 
 /* ==========================================================================
-   9. PAGE PAR DÉFAUT (page.php)
-   Le bandeau du titre utilise le style de la section 7 (sol-bandeau).
+   10. PAGE PAR DÉFAUT (page.php)
+   Le bandeau et la section viennent des composants communs.
    Ici : la mise en forme du texte écrit dans l'éditeur WordPress.
    ========================================================================== */
 
@@ -1160,11 +824,7 @@ Version: 1.1.0
 
 .page-defaut-contenu > :first-child { margin-top: 0; }
 
-.page-defaut-contenu h2 {
-	margin: 2rem 0 .75rem;
-	font-size: 1.5rem;
-	line-height: 1.3;
-}
+.page-defaut-contenu h2 { margin: 2rem 0 .75rem; }
 
 .page-defaut-contenu h3 {
 	margin: 1.5rem 0 .5rem;
@@ -1181,11 +841,6 @@ Version: 1.1.0
 .page-defaut-contenu ol { padding-left: 1.5rem; }
 
 .page-defaut-contenu a { color: var(--couleur-principale); }
-
-.page-defaut-contenu a:focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 3px;
-}
 
 /* Les images de l'éditeur ne dépassent jamais la page */
 .page-defaut-contenu img {
@@ -1209,7 +864,7 @@ Version: 1.1.0
 
 
 /* ==========================================================================
-   10. PIED DE PAGE (footer.php)
+   11. PIED DE PAGE (footer.php)
    Tout est en flexbox (pas de grid).
    ========================================================================== */
 
@@ -1271,19 +926,12 @@ Version: 1.1.0
 	list-style: none;
 }
 
-
-
 .pied-site a {
 	color: #fff;
 	text-decoration: none;
 }
 
 .pied-site a:hover { color: var(--accent); text-decoration: underline; }
-
-.pied-site a:focus-visible {
-	outline: 3px solid var(--focus);
-	outline-offset: 3px;
-}
 
 .pied-bouton {
 	display: inline-block;
@@ -1319,4 +967,3 @@ Version: 1.1.0
 }
 
 .pied-bas-contenu p { margin: 0; }
-

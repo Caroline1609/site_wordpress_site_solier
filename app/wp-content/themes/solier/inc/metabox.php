@@ -60,8 +60,23 @@ function solier_texte_paragraphes($texte) {
 // ==========================================================================
 // AFFICHER LES CHAMPS (contenu de la metabox)
 // ==========================================================================
-function solier_afficher_champs($champs, $prefixe, $page) {
-	wp_nonce_field($prefixe . 'enregistrer', $prefixe . 'nonce');   // protection de sécurité
+// Un champ "image" : aperçu + boutons « Choisir » et « Retirer ».
+// Le JS asset/js/admin-accueil.js gère les boutons.
+function solier_champ_image($nom, $valeur) {
+	$html  = '<span class="solier-image">';
+	$html .= '<input type="hidden" name="' . esc_attr($nom) . '" value="' . esc_attr($valeur) . '">';
+	$html .= '<span class="solier-image-apercu">' . ($valeur ? wp_get_attachment_image($valeur, 'thumbnail') : '') . '</span>';
+	$html .= '<button type="button" class="button solier-image-choisir">Choisir une image</button>';
+	$html .= '<button type="button" class="button solier-image-retirer">Retirer</button>';
+	$html .= '</span>';
+	return $html;
+}
+
+// $avec_nonce = false : quand on affiche les champs en plusieurs morceaux, une seule protection suffit
+function solier_afficher_champs($champs, $prefixe, $page, $avec_nonce = true) {
+	if ($avec_nonce) {
+		wp_nonce_field($prefixe . 'enregistrer', $prefixe . 'nonce');   // protection de sécurité
+	}
 
 	foreach ($champs as $cle => $champ) {
 		// Un simple titre de section
@@ -80,13 +95,7 @@ function solier_afficher_champs($champs, $prefixe, $page) {
 			echo '<textarea class="widefat" rows="' . $lignes . '" name="' . esc_attr($nom) . '">' . esc_textarea($valeur) . '</textarea>';
 
 		} elseif ($champ['type'] === 'image') {
-			// Le JS asset/js/admin-accueil.js gère les boutons
-			echo '<span class="solier-image">';
-			echo '<input type="hidden" name="' . esc_attr($nom) . '" value="' . esc_attr($valeur) . '">';
-			echo '<span class="solier-image-apercu">' . ($valeur ? wp_get_attachment_image($valeur, 'thumbnail') : '') . '</span>';
-			echo '<button type="button" class="button solier-image-choisir">Choisir une image</button>';
-			echo '<button type="button" class="button solier-image-retirer">Retirer</button>';
-			echo '</span>';
+			echo solier_champ_image($nom, $valeur);
 
 		} else {
 			// text et url : une simple ligne de texte

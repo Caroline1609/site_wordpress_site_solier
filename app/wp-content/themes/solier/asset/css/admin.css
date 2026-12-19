@@ -45,3 +45,34 @@
 	padding-top: 1rem;
 	border-top: 1px solid #c3c4c7;
 }
+
+/* --- Page Chantiers : liste extensible --- */
+.solier-chantier {
+	margin: 0 0 .75rem;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.solier-chantier summary {
+	padding: .6rem .9rem;
+	background: #f6f7f7;
+	cursor: pointer;
+}
+
+.solier-chantier-corps { padding: 0 .9rem .5rem; }
+
+.solier-chantier-outils {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+}
+
+/* Plusieurs champs côte à côte (ville / type / surface, ou photo avant / après) */
+.solier-chantier-ligne {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.5rem;
+}
+
+.solier-chantier-ligne > * { flex: 1 1 200px; }

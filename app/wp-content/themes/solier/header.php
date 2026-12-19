@@ -25,7 +25,7 @@
                     <?php the_custom_logo(); ?>
                 <?php else : ?>
                     <a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/Logo.png'); ?>" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/Logo.png'); ?>" width="360" height="360" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
                     </a>
                 <?php endif; ?>
             </div>
@@ -71,7 +71,7 @@
 
             <!-- DROITE : bouton rendez-vous + téléphone -->
             <div class="actions-entete">
-                <a class="bouton-rdv" href="<?php echo esc_url($lien_rdv); ?>">
+                <a class="bouton" href="<?php echo esc_url($lien_rdv); ?>">
                     <?php esc_html_e('Prendre rendez-vous', 'solier'); ?>
                 </a>
                 <?php if ($telephone_affiche) : ?>

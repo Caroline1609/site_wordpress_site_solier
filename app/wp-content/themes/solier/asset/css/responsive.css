@@ -75,47 +75,26 @@
 	.menus-entete { align-items: stretch; }
 }
 
-/* --- Page Contact sur téléphone (600 px et moins) --- */
+/* --- Téléphone (600 px et moins) --- */
 @media (max-width: 600px) {
-	.contact-bandeau-texte { padding: 1rem; }
-	.contact-bandeau h1 { font-size: 1.4rem; }
-	.contact-corps { padding: 1.5rem 1rem; }
-}
 
-/* --- Page Accueil sur téléphone (600 px et moins) --- */
-@media (max-width: 600px) {
+	/* Composants communs (style.css, section 4) : valables pour toutes les pages */
+	.section { padding: 2rem 1rem; }
+	.bandeau-texte { padding: 1rem; }
+	.bandeau h1 { font-size: 1.4rem; }
+	.cta { padding: 1.25rem; }
+	.cta .bouton { width: 100%; text-align: center; }
+	.page-peinture { --carte-largeur: 100%; }   /* 1 carte par ligne */
+
+	/* Page Accueil */
 	.accueil-bandeau { min-height: 320px; padding: 2rem 1rem; }
 	.accueil-bandeau h1 { font-size: 1.6rem; }
-	.accueil-section,
-	.accueil-presentation { padding: 2rem 1rem; }
-	.accueil-rdv { padding: 2rem 1rem 3rem; }
-	.accueil-rdv-contenu { padding: 1.25rem; }
-	.accueil-rdv .accueil-bouton { width: 100%; text-align: center; }
 	.accueil-infos { flex-direction: column; align-items: center; gap: .25rem; }
-}
 
+	/* Page Contact */
+	.contact-corps { padding: 1.5rem 1rem; }
 
-/* --- Page Entreprise sur téléphone (600 px et moins) --- */
-@media (max-width: 600px) {
-	.entreprise-bandeau-texte { padding: 1rem; }
-	.entreprise-bandeau h1 { font-size: 1.4rem; }
-	.entreprise-presentation,
-	.entreprise-methode { padding: 2rem 1rem; }
-}
-
-/* --- Page Revêtement de sol sur téléphone (600 px et moins) --- */
-@media (max-width: 600px) {
-	.sol-bandeau-texte { padding: 1rem; }
-	.sol-bandeau h1 { font-size: 1.4rem; }
-	.sol-bloc,
-	.sol-cta { padding: 2rem 1rem; }
-	.peinture-carte { flex-basis: 100%; }
-	.sol-cta-contenu { padding: 1.25rem; }
-	.sol-bouton { width: 100%; text-align: center; }
-}
-
-/* --- Pied de page sur téléphone (600 px et moins) --- */
-@media (max-width: 600px) {
+	/* Pied de page */
 	.pied-contenu { gap: 2rem; padding: 2rem 1rem; }
 	.pied-bas-contenu { flex-direction: column; text-align: center; }
 }
