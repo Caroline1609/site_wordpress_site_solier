@@ -1,0 +1,624 @@
+/* ==========================================================================
+   PAGE DE CONNEXION (wp-login.php)
+   Deux colonnes : panneau de présentation à gauche, formulaire à droite.
+   Le HTML est fabriqué par WordPress + inc/login.php ; ici on s'occupe du look.
+
+   Pour changer les couleurs, modifiez uniquement les variables juste en dessous.
+   ========================================================================== */
+
+body.login {
+	--login-brun: #4a3426;          /* panneau de gauche */
+	--login-brun-fonce: #2b1d15;    /* bas du panneau (dégradé) */
+	--login-creme: #faf8f5;         /* fond de la colonne de droite */
+	--login-bordeaux: #8f0a1d;      /* bouton « Se connecter » */
+	--login-bordeaux-fonce: #6f0716;
+	--login-accent: #f3a15f;        /* petites touches orangées */
+	--login-texte: #1f1b18;
+	--login-doux: #6b625b;          /* textes secondaires */
+	--login-bordure: #e6d5d1;       /* contour des champs */
+	--login-col-gauche: clamp(300px, 42%, 600px);   /* largeur du panneau de gauche */
+}
+
+
+/* ==========================================================================
+   1. DISPOSITION GÉNÉRALE : une grille à 2 colonnes
+      colonne 1 = panneau, colonne 2 = formulaire (ligne 1) + barre du bas (ligne 2)
+   ========================================================================== */
+body.login {
+	display: grid;
+	grid-template-columns: var(--login-col-gauche) 1fr;
+	grid-template-rows: 1fr auto;
+	position: relative;             /* sert de repère aux éléments placés en haut à droite */
+	min-height: 100vh;
+	margin: 0;
+	background: var(--login-creme);
+	color: var(--login-texte);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+/* WordPress ajoute une <div class="clear"> vide à la fin : on la retire de la grille */
+.login .clear { display: none; }
+
+
+/* ==========================================================================
+   2. PANNEAU DE GAUCHE
+   ========================================================================== */
+.login-panneau {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 2rem;
+	padding: 2rem 2.5rem;
+	color: #fff;
+	/* Fond brun avec un motif de lames de parquet très discret */
+	background-color: var(--login-brun);
+	background-image:
+		radial-gradient(circle at 15% 10%, rgba(243, 161, 95, .18), transparent 45%),
+		linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, var(--login-brun-fonce) 100%),
+		repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 2px, transparent 2px 110px),
+		repeating-linear-gradient(0deg, rgba(0, 0, 0, .1) 0 2px, transparent 2px 420px);
+}
+
+/* Logo + nom du site */
+.login-marque {
+	display: flex;
+	align-items: center;
+	gap: .85rem;
+}
+
+.login-marque img {
+	display: block;
+	height: 60px;
+	width: auto;
+	max-width: 150px;
+	padding: 3px;
+	background: #fff;
+	border-radius: .6rem;
+	object-fit: contain;
+}
+
+.login-marque strong {
+	display: block;
+	font-size: 1.05rem;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.login-marque span {
+	display: block;
+	color: var(--login-accent);
+	font-size: .68rem;
+	font-weight: 600;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+
+/* Étiquette + slogan + texte */
+.login-etiquette {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .35rem .85rem;
+	border-radius: 999px;
+	background: rgba(243, 161, 95, .16);
+	color: var(--login-accent);
+	font-size: .68rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+
+.login-etiquette::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--login-accent);
+}
+
+.login-slogan {
+	max-width: 12em;
+	margin: 1rem 0 .85rem;
+	font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+	font-weight: 800;
+	line-height: 1.1;
+}
+
+.login-texte {
+	max-width: 30em;
+	margin: 0;
+	color: rgba(255, 255, 255, .78);
+	font-size: .95rem;
+	line-height: 1.65;
+}
+
+/* Téléphone + e-mail en bas du panneau */
+.login-contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .6rem 1.75rem;
+	margin: 0;
+	padding: 1.25rem 0 0;
+	border-top: 1px solid rgba(255, 255, 255, .18);
+	list-style: none;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .78rem;
+}
+
+.login-contact li {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	margin: 0;
+}
+
+.login-contact svg { color: var(--login-accent); flex: none; }
+
+.login-contact a {
+	color: #fff;
+	text-decoration: none;
+}
+
+.login-contact a:hover,
+.login-contact a:focus-visible { text-decoration: underline; }
+
+
+/* ==========================================================================
+   3. COLONNE DE DROITE : la carte du formulaire
+   ========================================================================== */
+body.login #login {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: center;
+	justify-self: center;
+	box-sizing: border-box;         /* la largeur comprend le padding et la bordure */
+	width: calc(100% - 3rem);
+	max-width: 460px;
+	margin: 5rem 0 2rem;            /* le haut laisse la place au lien « Aller sur... » */
+	padding: 2rem;
+	background: #fff;
+	border: 1px solid #efe7e2;
+	border-radius: 1rem;
+	box-shadow: 0 10px 40px rgba(60, 35, 20, .08);
+}
+
+/* Le logo WordPress (h1) est caché sur ordinateur : le vrai logo est dans le panneau de gauche.
+   Il reste dans la page pour les lecteurs d'écran. */
+.login h1 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Titre « Connexion » */
+.login-titre h2 {
+	margin: 0 0 .35rem;
+	color: var(--login-texte);
+	font-size: 1.6rem;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.login-titre p {
+	margin: 0 0 1.5rem;
+	color: var(--login-doux);
+	font-size: .9rem;
+	line-height: 1.5;
+}
+
+/* Le formulaire n'a plus son propre cadre : c'est la carte (#login) qui en fait office */
+.login form {
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+.login label {
+	display: block;
+	margin: 0 0 .4rem;
+	color: var(--login-texte);
+	font-size: .85rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   4. CHAMPS DU FORMULAIRE
+      Sur la page de connexion, le formulaire est une petite grille pour que
+      « Mot de passe oublié ? » se place à droite du libellé « Mot de passe ».
+   ========================================================================== */
+#loginform {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	column-gap: 1rem;
+	align-items: end;
+}
+
+#loginform > p:first-child { grid-column: 1 / -1; grid-row: 1; margin: 0 0 1rem; }   /* identifiant */
+#loginform .user-pass-wrap { display: contents; }                                    /* libellé et champ deviennent des éléments de la grille */
+#loginform .user-pass-wrap > label { grid-column: 1; grid-row: 2; }
+#loginform .login-oublie           { grid-column: 2; grid-row: 2; margin: 0 0 .4rem; }
+#loginform .wp-pwd                 { grid-column: 1 / -1; grid-row: 3; margin: 0 0 1rem; }
+#loginform .forgetmenot            { grid-column: 1 / -1; grid-row: 4; margin: 0 0 1.25rem; }
+#loginform .submit                 { grid-column: 1 / -1; grid-row: 5; margin: 0; }
+
+.login-oublie,
+.login-oublie:visited {
+	color: var(--login-bordeaux);
+	font-size: .8rem;
+	text-decoration: none;
+}
+
+.login-oublie:hover,
+.login-oublie:focus-visible { text-decoration: underline; }
+
+/* Champs texte et mot de passe */
+.login form .input,
+.login input[type="text"],
+.login input[type="password"] {
+	box-sizing: border-box;
+	width: 100%;
+	height: 48px;
+	min-height: 48px;
+	margin: 0;
+	padding: 0 1rem 0 2.6rem;       /* place à gauche pour l'icône */
+	background-color: #fff;
+	background-repeat: no-repeat;
+	background-position: .9rem center;
+	background-size: 16px;
+	border: 1px solid var(--login-bordure);
+	border-radius: .55rem;
+	box-shadow: none;
+	color: var(--login-texte);
+	font-family: inherit;
+	font-size: .95rem;
+	line-height: 1.4;
+}
+
+/* Icônes dans les champs (dessinées en SVG, pas d'image à charger) */
+#user_login {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7f78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
+}
+
+#user_pass {
+	padding-right: 3rem;            /* place à droite pour l'œil */
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7f78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+}
+
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus {
+	border-color: var(--login-bordeaux);
+	box-shadow: 0 0 0 3px rgba(143, 10, 29, .15);
+	outline: 2px solid transparent;  /* garde un contour visible en mode contraste élevé */
+}
+
+/* Le navigateur colore les champs préremplis en bleu : on garde le fond blanc */
+.login input:-webkit-autofill {
+	-webkit-box-shadow: 0 0 0 100px #fff inset;
+	-webkit-text-fill-color: var(--login-texte);
+}
+
+/* Œil « afficher / masquer le mot de passe » */
+.login .button.wp-hide-pw {
+	right: 0;
+	top: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	min-height: 48px;
+	margin: 0;
+	padding: 0;
+	color: var(--login-doux);
+}
+
+.login .button.wp-hide-pw:hover,
+.login .button.wp-hide-pw:focus { color: var(--login-bordeaux); }
+
+.login .button.wp-hide-pw .dashicons {
+	top: 0;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+	line-height: 20px;
+}
+
+/* « Se souvenir de moi » */
+.login .forgetmenot {
+	float: none;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.login .forgetmenot label {
+	display: inline;
+	margin: 0;
+	color: var(--login-doux);
+	font-size: .85rem;
+	font-weight: 400;
+}
+
+.login input[type="checkbox"] {
+	margin: 0;
+	border: 1px solid var(--login-bordure);
+	border-radius: .25rem;
+	box-shadow: none;
+}
+
+.login input[type="checkbox"]:checked::before { color: var(--login-bordeaux); }
+
+.login input[type="checkbox"]:focus {
+	border-color: var(--login-bordeaux);
+	box-shadow: 0 0 0 3px rgba(143, 10, 29, .15);
+}
+
+/* Bouton « Se connecter » (l'icône est un SVG blanc posé à droite du texte) */
+.login .button-primary {
+	float: none;
+	box-sizing: border-box;
+	width: 100%;
+	height: 48px;
+	min-height: 48px;
+	margin: 0;
+	padding: 0 3rem;
+	background: var(--login-bordeaux) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/%3E%3Cpath d='m10 17 5-5-5-5'/%3E%3Cpath d='M15 12H3'/%3E%3C/svg%3E") no-repeat right 1.1rem center;
+	border: 0;
+	border-radius: .55rem;
+	box-shadow: none;
+	color: #fff;
+	font-family: inherit;
+	font-size: .95rem;
+	font-weight: 700;
+	text-shadow: none;
+	cursor: pointer;
+	transition: background-color .2s;
+}
+
+.login .button-primary:hover,
+.login .button-primary:focus {
+	background-color: var(--login-bordeaux-fonce);
+	color: #fff;
+}
+
+.login .button-primary:focus-visible {
+	outline: 3px solid var(--login-accent);
+	outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   5. MESSAGES (erreur de mot de passe, déconnexion réussie...)
+   ========================================================================== */
+.login .message,
+.login .success,
+.login #login_error {
+	margin: 0 0 1.25rem;
+	padding: .85rem 1rem;
+	background: #fdf6f0;
+	border: 0;
+	border-left: 4px solid var(--login-accent);
+	border-radius: .5rem;
+	box-shadow: none;
+	color: var(--login-texte);
+	font-size: .88rem;
+}
+
+.login #login_error { border-left-color: var(--login-bordeaux); }
+
+.login .message a,
+.login #login_error a { color: var(--login-bordeaux); }
+
+
+/* ==========================================================================
+   6. LIENS : retour au site (haut), confidentialité, autres pages
+   ========================================================================== */
+/* « ← Aller sur BS Sol » : en haut à gauche de la colonne de droite */
+.login #backtoblog {
+	position: absolute;
+	top: 2rem;
+	left: calc(var(--login-col-gauche) + 2.5rem);
+	margin: 0;
+	padding: 0;
+}
+
+.login #backtoblog a,
+.login #nav a,
+.login .privacy-policy-page-link a {
+	color: var(--login-texte);
+	font-size: .85rem;
+	text-decoration: none;
+}
+
+.login #backtoblog a { font-weight: 500; }
+
+.login #backtoblog a:hover,
+.login #nav a:hover,
+.login .privacy-policy-page-link a:hover,
+.login #backtoblog a:focus-visible,
+.login #nav a:focus-visible,
+.login .privacy-policy-page-link a:focus-visible {
+	color: var(--login-bordeaux);
+	text-decoration: underline;
+}
+
+/* Liens sous le formulaire des pages « mot de passe oublié » (retour à la connexion) */
+.login #nav {
+	margin: 1.25rem 0 0;
+	padding: 0;
+	text-align: center;
+}
+
+/* Sur la page de connexion, « Mot de passe oublié ? » est déjà à côté du champ */
+.login-action-login #nav { display: none; }
+
+.login .privacy-policy-page-link {
+	width: auto;
+	margin: 1.25rem 0 0;
+	text-align: center;
+}
+
+.login .privacy-policy-page-link a { color: var(--login-doux); font-size: .8rem; }
+
+
+/* ==========================================================================
+   7. HAUT ET BAS DE LA COLONNE DE DROITE
+   ========================================================================== */
+/* Étiquette « WordPress · Admin » en haut à droite */
+.login-badge {
+	position: absolute;
+	top: 2rem;
+	right: 2.5rem;
+	padding: .3rem .85rem;
+	background: #efe9e3;
+	border-radius: 999px;
+	color: var(--login-doux);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: .72rem;
+}
+
+/* Barre du bas : « BS Sol · Pulversheim » à gauche, choix de la langue à droite */
+.login-pied {
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: start;
+	align-self: center;
+	margin: 0;
+	padding: 1.25rem 2.5rem;
+	color: var(--login-doux);
+	font-size: .8rem;
+}
+
+.login .language-switcher {
+	grid-column: 2;
+	grid-row: 2;
+	justify-self: end;
+	align-self: center;
+	margin: 0;
+	padding: 1rem 2.5rem;
+	text-align: right;
+}
+
+.login .language-switcher form {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.login .language-switcher label {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	color: var(--login-doux);
+}
+
+.login .language-switcher select {
+	height: 34px;
+	min-height: 34px;
+	margin: 0;
+	padding: 0 .6rem;
+	background-color: #fff;
+	border: 1px solid var(--login-bordure);
+	border-radius: .45rem;
+	color: var(--login-texte);
+	font-size: .8rem;
+}
+
+.login .language-switcher .button {
+	height: 34px;
+	min-height: 34px;
+	margin: 0;
+	padding: 0 .9rem;
+	background: #f3eee9;
+	border: 1px solid var(--login-bordure);
+	border-radius: .45rem;
+	box-shadow: none;
+	color: var(--login-texte);
+	font-size: .8rem;
+	line-height: 32px;
+}
+
+.login .language-switcher .button:hover,
+.login .language-switcher .button:focus {
+	background: var(--login-bordeaux);
+	border-color: var(--login-bordeaux);
+	color: #fff;
+}
+
+
+/* ==========================================================================
+   8. TÉLÉPHONE / TABLETTE (moins de 900 px) : une seule colonne
+      Le panneau de gauche disparaît, le logo passe au-dessus du formulaire.
+   ========================================================================== */
+@media (max-width: 900px) {
+	body.login {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 1.5rem 0;
+	}
+
+	.login-panneau,
+	.login-badge { display: none; }
+
+	body.login #login {
+		width: calc(100% - 2rem);
+		margin: 0 0 1rem;
+		padding: 1.5rem;
+	}
+
+	/* Le logo redevient visible (son image est ajoutée par inc/login.php) */
+	.login h1 {
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0 0 1.25rem;
+		overflow: visible;
+		clip: auto;
+	}
+
+	.login h1 a {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		height: 110px;
+		margin: 0 auto;
+		overflow: hidden;
+		background-repeat: no-repeat;
+		background-position: center;
+		background-size: contain;
+		text-indent: -9999px;
+	}
+
+	/* « Aller sur... » repasse sous le formulaire */
+	.login #backtoblog {
+		position: static;
+		margin: 1.25rem 0 0;
+		text-align: center;
+	}
+
+	.login-pied,
+	.login .language-switcher {
+		justify-self: auto;
+		padding: .5rem 1.5rem;
+		text-align: center;
+	}
+
+	.login .language-switcher form { justify-content: center; }
+}

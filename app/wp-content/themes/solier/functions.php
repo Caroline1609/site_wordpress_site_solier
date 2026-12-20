@@ -15,6 +15,7 @@ require_once get_theme_file_path('/inc/peinture.php');
 require_once get_theme_file_path('/inc/revetement-mural.php');
 require_once get_theme_file_path('/inc/chantiers.php');
 require_once get_theme_file_path('/inc/seo.php');   // référencement : données structurées
+require_once get_theme_file_path('/inc/login.php'); // page de connexion personnalisée
 
 function solier_setup() {
     // Le titre de l'onglet (<title>) est géré par WordPress : indispensable pour le SEO.

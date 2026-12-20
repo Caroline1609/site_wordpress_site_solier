@@ -67,7 +67,7 @@ function solier_donnees_structurees() {
 
 	// Logo : celui de l'admin, sinon celui du thème
 	$logo_id  = get_theme_mod('custom_logo');
-	$logo_url = $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : get_theme_file_uri('/asset/img/Logo.png');
+	$logo_url = $logo_id ? wp_get_attachment_image_url($logo_id, 'full') : get_theme_file_uri('/asset/img/logo1.jpg');
 
 	$adresse = array(
 		'@type'           => 'PostalAddress',

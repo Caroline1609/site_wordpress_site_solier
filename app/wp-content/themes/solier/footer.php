@@ -28,7 +28,7 @@ $telephone         = preg_replace('/[^0-9+]/', '', $telephone_affiche);   // pou
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
 					<a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-						<img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/Logo.png'); ?>" width="360" height="360" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+						<img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo1.jpg'); ?>" width="800" height="553" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
 					</a>
 				<?php endif; ?>
 			</div>
@@ -81,9 +81,23 @@ $telephone         = preg_replace('/[^0-9+]/', '', $telephone_affiche);   // pou
 	<div class="pied-bas">
 		<div class="pied-bas-contenu">
 			<p>&copy; <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?> · <?php esc_html_e('Tous droits réservés', 'solier'); ?></p>
-			<?php if ($lien_mentions) : ?>
-				<a href="<?php echo esc_url($lien_mentions); ?>"><?php esc_html_e('Mentions légales', 'solier'); ?></a>
-			<?php endif; ?>
+			<div class="pied-bas-liens">
+				<?php if ($lien_mentions) : ?>
+					<a href="<?php echo esc_url($lien_mentions); ?>"><?php esc_html_e('Mentions légales', 'solier'); ?></a>
+				<?php endif; ?>
+
+				<!-- Accès à l'administration (le site n'est pas ouvert aux inscriptions :
+				     seuls les comptes créés par l'administrateur peuvent se connecter) -->
+				<?php if (is_user_logged_in()) : ?>
+					<a class="lien-connexion" href="<?php echo esc_url(admin_url()); ?>"><?php esc_html_e('Administration', 'solier'); ?></a>
+					<a class="lien-connexion" href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>"><?php esc_html_e('Déconnexion', 'solier'); ?></a>
+				<?php else : ?>
+					<a class="lien-connexion" href="<?php echo esc_url(wp_login_url()); ?>">
+						<svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+						<?php esc_html_e('Connexion', 'solier'); ?>
+					</a>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 </footer>

@@ -97,4 +97,5 @@
 	/* Pied de page */
 	.pied-contenu { gap: 2rem; padding: 2rem 1rem; }
 	.pied-bas-contenu { flex-direction: column; text-align: center; }
+	.pied-bas-liens { justify-content: center; }
 }
