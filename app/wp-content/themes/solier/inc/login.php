@@ -138,7 +138,7 @@ function solier_login_panneau() {
 		<div class="login-accroche">
 			<span class="login-etiquette"><?php esc_html_e('Espace administration', 'solier'); ?></span>
 			<p class="login-slogan"><?php esc_html_e('Votre vitrine artisanale, en un clic.', 'solier'); ?></p>
-			<p class="login-texte"><?php esc_html_e('Publiez vos nouveaux chantiers réalisés, mettez à jour vos prestations de sols et peintures.', 'solier'); ?></p>
+			<p class="login-texte"><?php esc_html_e('Publiez vos nouveaux chantiers réalisés, mettez à jour vos prestations de sols et peintures et suivez les demandes de devis clients.', 'solier'); ?></p>
 		</div>
 
 		<ul class="login-contact">

@@ -276,9 +276,6 @@ body.login #login {
 	margin: 0;
 	padding: 0 1rem 0 2.6rem;       /* place à gauche pour l'icône */
 	background-color: #fff;
-	background-repeat: no-repeat;
-	background-position: .9rem center;
-	background-size: 16px;
 	border: 1px solid var(--login-bordure);
 	border-radius: .55rem;
 	box-shadow: none;
@@ -288,15 +285,41 @@ body.login #login {
 	line-height: 1.4;
 }
 
-/* Icônes dans les champs (dessinées en SVG, pas d'image à charger) */
-#user_login {
+/* Icônes dans les champs (SVG).
+   Elles ne sont PAS en image de fond du champ : quand le navigateur préremplit un champ
+   (identifiant enregistré), il supprime ses images de fond et l'icône disparaîtrait.
+   On les pose donc sur le conteneur du champ, avec un pseudo-élément ::before. */
+#loginform > p:first-child,
+#loginform .wp-pwd {
+	position: relative;
+}
+
+#loginform > p:first-child::before,
+#loginform .wp-pwd::before {
+	content: "";
+	position: absolute;
+	left: .9rem;
+	width: 16px;
+	height: 16px;
+	background-repeat: no-repeat;
+	background-size: 16px;
+	pointer-events: none;           /* le clic traverse l'icône et va au champ */
+	z-index: 1;
+}
+
+/* Identifiant : le champ fait 48 px de haut et se trouve en bas du paragraphe */
+#loginform > p:first-child::before {
+	bottom: 16px;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7f78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
 }
 
-#user_pass {
-	padding-right: 3rem;            /* place à droite pour l'œil */
+/* Mot de passe */
+#loginform .wp-pwd::before {
+	top: 16px;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7f78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
 }
+
+#user_pass { padding-right: 3rem; }   /* place à droite pour l'œil */
 
 .login form .input:focus,
 .login input[type="text"]:focus,
