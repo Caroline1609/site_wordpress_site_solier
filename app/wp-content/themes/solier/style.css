@@ -279,12 +279,13 @@ Version: 1.1.0
 }
 
 /* --- Bandeau du haut : gris, ou image choisie dans l'admin ---
-   Sa hauteur se règle avec --bandeau-hauteur (voir "main" de chaque page) */
+   Sa forme (largeur / hauteur) se règle avec aspect-ratio */
 .bandeau {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: var(--bandeau-hauteur, clamp(260px, 30vw, 420px));
+	width: 100%;
+	aspect-ratio: 3 / 1;   /* même forme sur toutes les pages : image conseillée 1920 x 640 */
 	padding: 2rem 1.5rem;
 	background: var(--bordure) center / cover no-repeat;
 }
@@ -460,7 +461,6 @@ Version: 1.1.0
    5. PAGE CONTACT (template-contact.php)
    ========================================================================== */
 
-.page-contact { --bandeau-hauteur: clamp(300px, 35vw, 520px); }
 
 /* Corps : colonne de cartes à gauche, formulaire à droite */
 .contact-corps {
@@ -568,7 +568,8 @@ Version: 1.1.0
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 440px;
+	width: 100%;
+	aspect-ratio: 3 / 1;
 	padding: 3rem 1.5rem;
 	color: var(--couleur-texte);
 	background: var(--bordure) center / cover no-repeat;
@@ -688,7 +689,6 @@ Version: 1.1.0
    7. PAGE ENTREPRISE (template-entreprise.php)
    ========================================================================== */
 
-.page-entreprise { --bandeau-hauteur: 220px; }
 
 /* --- Les 3 chiffres : valeur en police "machine", texte en dessous --- */
 .entreprise-chiffres {
@@ -756,7 +756,6 @@ Version: 1.1.0
    ========================================================================== */
 
 .page-chantiers {
-	--bandeau-hauteur: 220px;
 	--carte-largeur: min(100%, 420px);   /* 2 chantiers par ligne sur ordinateur, 1 sur téléphone */
 }
 
@@ -984,3 +983,23 @@ Version: 1.1.0
 }
 
 .lien-connexion:hover { opacity: 1; }
+
+
+/* ==========================================================================
+   PAGE PLÂTRERIE (template-platrerie.php)
+   ========================================================================== */
+.page-platrerie .platrerie-texte p { color: var(--couleur-douce); }
+
+.platrerie-boutons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75rem;
+	margin-top: 1.5rem;
+}
+
+/* Le numéro de chaque étape dans un petit cadre gris */
+.page-platrerie .carte .etiquette {
+	display: inline-block;
+	padding: .2rem .5rem;
+	background: var(--fond-doux);
+}

@@ -12,6 +12,7 @@ require_once get_theme_file_path('/inc/contact.php');
 require_once get_theme_file_path('/inc/entreprise.php');
 require_once get_theme_file_path('/inc/revetement-sol.php');
 require_once get_theme_file_path('/inc/peinture.php');
+require_once get_theme_file_path('/inc/platrerie.php');
 require_once get_theme_file_path('/inc/revetement-mural.php');
 require_once get_theme_file_path('/inc/chantiers.php');
 require_once get_theme_file_path('/inc/seo.php');   // référencement : données structurées

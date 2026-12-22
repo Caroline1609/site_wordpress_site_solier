@@ -87,7 +87,7 @@
 	.page-peinture { --carte-largeur: 100%; }   /* 1 carte par ligne */
 
 	/* Page Accueil */
-	.accueil-bandeau { min-height: 320px; padding: 2rem 1rem; }
+	.accueil-bandeau { padding: 2rem 1rem; }
 	.accueil-bandeau h1 { font-size: 1.6rem; }
 	.accueil-infos { flex-direction: column; align-items: center; gap: .25rem; }
 
