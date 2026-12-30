@@ -12,7 +12,7 @@
  * La mise en page (deux colonnes, couleurs...) se règle dans asset/css/login.css.
  *
  * Tout est repris des réglages du thème, rien n'est à modifier ici quand vous changez :
- *   - le logo  → Apparence > Personnaliser > Identité du site (sinon asset/img/logo1.jpg)
+ *   - le logo  → Apparence > Personnaliser > Identité du site (sinon asset/img/logo.jpeg)
  *   - le téléphone → Apparence > Personnaliser > En-tête du site
  *   - l'e-mail → Apparence > Personnaliser > Pied de page
  *   - la ville → Apparence > Personnaliser > Référencement (SEO)
@@ -35,7 +35,7 @@ function solier_login_logo() {
 			return $url;
 		}
 	}
-	return get_theme_file_uri('/asset/img/logo1.jpg');
+	return get_theme_file_uri('/asset/img/logo.jpeg');
 }
 
 

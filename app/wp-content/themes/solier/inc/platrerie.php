@@ -25,6 +25,7 @@ function solier_platrerie_champs() {
 		'intro_label'    => $texte('Petit titre', 'Plâtrerie · Rénovation intérieure'),
 		'intro_titre'    => $texte('Titre', 'Remise à neuf des murs abîmés après travaux intérieurs'),
 		'intro_texte'    => $texte('Texte (une ligne vide = un nouveau paragraphe)', "Il arrive qu’on tombe sur de mauvaises surprises lorsqu’on fait des travaux chez soi. On retire un vieux papier peint, on démonte une ancienne cuisine… pour finalement découvrir l’état très abîmé des murs. Les travaux sont plus lourds que prévu et demandent plus de technique. C’est là que notre équipe entre en jeu !\n\nNous prenons soin de rénover les murs intérieurs et réalisons leur revêtement au passage. Vous gagnez un temps précieux et retrouvez des murs flambant neufs en un clin d’œil.", 'textarea'),
+		'intro_image'    => array('type' => 'image', 'label' => 'Photo à droite du texte (format 4:3)'),
 		'bouton1_texte'  => $texte('Bouton principal : texte', 'Prenez rendez-vous'),
 		'bouton1_lien'   => $texte('Bouton principal : lien', home_url('/contact/'), 'url'),
 		'bouton2_texte'  => $texte('Second bouton : texte', 'Voir nos chantiers'),

@@ -76,6 +76,28 @@ $cta_texte_bouton = solier_peinture('cta_bouton_texte');
 		</div>
 	</section>
 
+	<!-- Bloc 3 : photo à gauche, texte à droite -->
+	<?php
+	$photo3_id  = solier_peinture('bloc3_image');
+	$photo3_alt = solier_peinture('bloc3_image_alt');
+	?>
+	<section class="section">
+		<div class="conteneur duo">
+			<div class="duo-image">
+				<?php if ($photo3_id) : ?>
+					<?php echo wp_get_attachment_image($photo3_id, 'large', false, $photo3_alt ? array('alt' => $photo3_alt) : array()); ?>
+				<?php else : ?>
+					<div class="image-vide image-vide-grand" aria-hidden="true"></div>
+				<?php endif; ?>
+			</div>
+			<div class="duo-texte">
+				<p class="etiquette"><?php echo esc_html(solier_peinture('bloc3_label')); ?></p>
+				<h2><?php echo esc_html(solier_peinture('bloc3_titre')); ?></h2>
+				<?php echo solier_texte_paragraphes(solier_peinture('bloc3_texte')); ?>
+			</div>
+		</div>
+	</section>
+
 	<!-- Bloc du bas : appel à l'action -->
 	<section class="section">
 		<div class="conteneur cta">

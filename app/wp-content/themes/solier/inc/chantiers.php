@@ -3,7 +3,7 @@
  * Page « Chantiers réalisés » : textes, images ET liste de chantiers modifiables dans l'admin.
  *
  * Particularité : la liste des chantiers est « extensible ». Dans la metabox, un bouton
- * « Ajouter un chantier » crée un nouveau bloc (titre, ville, surface, texte, photos avant / après).
+ * « Ajouter un chantier » crée un nouveau bloc (titre, texte, photos avant / après).
  *
  * Comment ça marche :
  *  1. solier_chantiers_champs()  = les champs fixes (bandeau, introduction, bloc du bas)
@@ -63,10 +63,8 @@ function solier_chantiers($cle, $page_id = 0) {
 function solier_chantier_vide() {
 	return array(
 		'titre'       => '',
-		'lieu'        => '',
-		'type'        => '',
-		'surface'     => '',
 		'texte'       => '',
+		'mode'        => 'avant_apres',
 		'avant_image' => 0,
 		'avant_alt'   => '',
 		'apres_image' => 0,
@@ -79,16 +77,10 @@ function solier_chantiers_exemples() {
 	return array(
 		array_merge(solier_chantier_vide(), array(
 			'titre'   => 'Rénovation complète d\'un séjour',
-			'lieu'    => 'Pulversheim',
-			'type'    => 'Particulier',
-			'surface' => '55 m²',
 			'texte'   => 'Le client souhaitait remplacer un carrelage ancien et moderniser les murs. Nous avons assuré la dépose, le ragréage complet du sol, la pose d\'un parquet stratifié lames larges chêne clair avec plinthes assorties, ainsi que le ratissage et la peinture velours des murs.',
 		)),
 		array_merge(solier_chantier_vide(), array(
 			'titre'   => 'Aménagement d\'un cabinet médical',
-			'lieu'    => 'Mulhouse',
-			'type'    => 'Professionnel',
-			'surface' => '110 m²',
 			'texte'   => 'À partir d\'un plateau nu, création des salles de consultation en cloisons sèches à isolation acoustique, traitement des bandes et enduits, application d\'une peinture lessivable et pose d\'un sol PVC soudé à chaud conforme aux normes d\'hygiène.',
 		)),
 	);
@@ -161,6 +153,8 @@ function solier_chantiers_afficher_bloc($index, $chantier) {
 	$nom = 'solier_chantiers_liste[' . $index . ']';
 	?>
 	<details class="solier-chantier" open>
+		<!-- Cache la photo « Avant » quand « Une seule photo » est choisi -->
+		<style>.solier-chantier:has(option[value="simple"]:checked) .solier-photo-avant { display: none; }</style>
 		<summary><strong class="solier-chantier-nom">Chantier</strong></summary>
 
 		<div class="solier-chantier-corps">
@@ -175,37 +169,28 @@ function solier_chantiers_afficher_bloc($index, $chantier) {
 				<input type="text" class="widefat" data-champ="titre" name="<?php echo esc_attr($nom); ?>[titre]" value="<?php echo esc_attr($c['titre']); ?>">
 			</p>
 
-			<div class="solier-chantier-ligne">
-				<p>
-					<label><strong>Ville</strong></label><br>
-					<input type="text" class="widefat" name="<?php echo esc_attr($nom); ?>[lieu]" value="<?php echo esc_attr($c['lieu']); ?>">
-				</p>
-				<p>
-					<label><strong>Type de client</strong></label><br>
-					<input type="text" class="widefat" name="<?php echo esc_attr($nom); ?>[type]" value="<?php echo esc_attr($c['type']); ?>">
-					<span class="description">Particulier ou Professionnel</span>
-				</p>
-				<p>
-					<label><strong>Surface</strong></label><br>
-					<input type="text" class="widefat" name="<?php echo esc_attr($nom); ?>[surface]" value="<?php echo esc_attr($c['surface']); ?>">
-					<span class="description">Exemple : 55 m²</span>
-				</p>
-			</div>
-
 			<p>
 				<label><strong>Description des travaux</strong></label><br>
 				<textarea class="widefat" rows="5" name="<?php echo esc_attr($nom); ?>[texte]"><?php echo esc_textarea($c['texte']); ?></textarea>
 			</p>
 
+			<p>
+				<label><strong>Affichage des photos</strong></label><br>
+				<select name="<?php echo esc_attr($nom); ?>[mode]">
+					<option value="avant_apres" <?php selected($c['mode'], 'avant_apres'); ?>>Avant / Après (2 photos)</option>
+					<option value="simple" <?php selected($c['mode'], 'simple'); ?>>Une seule photo</option>
+				</select>
+			</p>
+
 			<div class="solier-chantier-ligne">
-				<div>
+				<div class="solier-photo-avant">
 					<p><label><strong>Photo « Avant »</strong></label><br>
 					<?php echo solier_champ_image($nom . '[avant_image]', $c['avant_image']); ?></p>
 					<p><label>Description de la photo « Avant »</label><br>
 					<input type="text" class="widefat" name="<?php echo esc_attr($nom); ?>[avant_alt]" value="<?php echo esc_attr($c['avant_alt']); ?>"></p>
 				</div>
 				<div>
-					<p><label><strong>Photo « Après »</strong></label><br>
+					<p><label><strong>Photo « Après » (ou la photo seule)</strong></label><br>
 					<?php echo solier_champ_image($nom . '[apres_image]', $c['apres_image']); ?></p>
 					<p><label>Description de la photo « Après »</label><br>
 					<input type="text" class="widefat" name="<?php echo esc_attr($nom); ?>[apres_alt]" value="<?php echo esc_attr($c['apres_alt']); ?>"></p>
@@ -249,10 +234,8 @@ function solier_chantiers_enregistrer($page_id) {
 
 		$chantier = array(
 			'titre'       => sanitize_text_field($envoye['titre'] ?? ''),
-			'lieu'        => sanitize_text_field($envoye['lieu'] ?? ''),
-			'type'        => sanitize_text_field($envoye['type'] ?? ''),
-			'surface'     => sanitize_text_field($envoye['surface'] ?? ''),
 			'texte'       => sanitize_textarea_field($envoye['texte'] ?? ''),
+			'mode'        => ($envoye['mode'] ?? '') === 'simple' ? 'simple' : 'avant_apres',
 			'avant_image' => absint($envoye['avant_image'] ?? 0),
 			'avant_alt'   => sanitize_text_field($envoye['avant_alt'] ?? ''),
 			'apres_image' => absint($envoye['apres_image'] ?? 0),
@@ -260,7 +243,8 @@ function solier_chantiers_enregistrer($page_id) {
 		);
 
 		// Un bloc complètement vide (ajouté par erreur) est ignoré
-		if (!array_filter($chantier)) {
+		// (le choix d'affichage ne compte pas : il a toujours une valeur)
+		if (!array_filter(array_diff_key($chantier, array('mode' => '')))) {
 			continue;
 		}
 		$liste[] = $chantier;

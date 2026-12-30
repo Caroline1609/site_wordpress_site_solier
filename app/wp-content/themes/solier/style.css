@@ -807,7 +807,6 @@ Version: 1.1.0
 	background: var(--couleur-principale);
 }
 
-.chantier .etiquette { margin-bottom: .4rem; }
 
 
 /* ==========================================================================
@@ -988,7 +987,11 @@ Version: 1.1.0
 /* ==========================================================================
    PAGE PLÂTRERIE (template-platrerie.php)
    ========================================================================== */
-.page-platrerie .platrerie-texte p { color: var(--couleur-douce); }
+/* Photo toujours au format 4:3 */
+.page-platrerie .duo-image img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
 
 .platrerie-boutons {
 	display: flex;
@@ -1003,3 +1006,45 @@ Version: 1.1.0
 	padding: .2rem .5rem;
 	background: var(--fond-doux);
 }
+
+
+/* ==========================================================================
+   FORMULAIRE DE CONTACT : finitions
+   ========================================================================== */
+
+.contact-formulaire p { margin: 0 0 1rem; }
+
+/* Case à cocher alignée avec son texte */
+.contact-formulaire .wpcf7-list-item { margin: 0; }
+.contact-formulaire .wpcf7-acceptance label {
+	display: flex;
+	align-items: flex-start;
+	gap: .6rem;
+	font-weight: 400;
+}
+.contact-formulaire .wpcf7-acceptance input {
+	flex: 0 0 auto;
+	width: 1.15rem;
+	height: 1.15rem;
+	margin: .1rem 0 0;
+	accent-color: var(--accent);
+}
+.contact-formulaire a { color: inherit; text-decoration: underline; }
+
+.contact-formulaire .form-obligatoire {
+	color: var(--couleur-douce);
+	font-size: .8rem;
+}
+
+/* Mention sur les données personnelles : petit encadré discret */
+.contact-formulaire .form-rgpd {
+	margin-top: 1.5rem;
+	padding: .9rem 1rem;
+	border-left: 4px solid var(--accent);
+	border-radius: .3rem;
+	background: var(--fond-doux);
+	color: var(--couleur-douce);
+	font-size: .8rem;
+	line-height: 1.6;
+}
+.form-rgpd p { margin: 0; }

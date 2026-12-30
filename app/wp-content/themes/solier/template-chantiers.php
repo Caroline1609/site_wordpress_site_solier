@@ -42,23 +42,27 @@ $cta_texte_bouton = solier_chantiers('cta_bouton_texte');
 				<div class="cartes">
 					<?php foreach ($chantiers as $chantier) : ?>
 						<?php
-						// Ligne d'infos : « Pulversheim · Particulier · 55 m² » (les éléments vides sont ignorés)
-						$infos = implode(' · ', array_filter(array($chantier['lieu'], $chantier['type'], $chantier['surface'])));
-
 						// Les deux photos : [classe, étiquette affichée, image, description saisie, description par défaut]
 						$photos = array(
 							array('avant', 'Avant', $chantier['avant_image'], $chantier['avant_alt'], 'Avant travaux : ' . $chantier['titre']),
 							array('apres', 'Après', $chantier['apres_image'], $chantier['apres_alt'], 'Après travaux : ' . $chantier['titre']),
 						);
+
+						// Mode « une seule photo » : la photo « Après », sinon la photo « Avant », sans étiquette
+						if (($chantier['mode'] ?? '') === 'simple') {
+							$image  = $chantier['apres_image'] ? $chantier['apres_image'] : $chantier['avant_image'];
+							$alt    = $chantier['apres_image'] ? $chantier['apres_alt'] : $chantier['avant_alt'];
+							$photos = $image ? array(array('seule', '', $image, $alt, $chantier['titre'])) : array();
+						}
 						?>
 						<article class="carte chantier">
 
-							<?php if ($chantier['avant_image'] || $chantier['apres_image']) : ?>
+							<?php if ($photos && ($chantier['avant_image'] || $chantier['apres_image'])) : ?>
 								<div class="chantier-photos">
 									<?php foreach ($photos as $photo) : ?>
 										<?php list($classe, $etiquette, $image_id, $alt, $alt_defaut) = $photo; ?>
 										<figure class="chantier-photo">
-											<figcaption class="chantier-tag chantier-tag-<?php echo esc_attr($classe); ?>"><?php echo esc_html($etiquette); ?></figcaption>
+											<?php if ($etiquette) : ?><figcaption class="chantier-tag chantier-tag-<?php echo esc_attr($classe); ?>"><?php echo esc_html($etiquette); ?></figcaption><?php endif; ?>
 											<?php if ($image_id) : ?>
 												<?php echo wp_get_attachment_image($image_id, 'medium_large', false, array('alt' => $alt ? $alt : $alt_defaut)); ?>
 											<?php else : ?>
@@ -69,9 +73,6 @@ $cta_texte_bouton = solier_chantiers('cta_bouton_texte');
 								</div>
 							<?php endif; ?>
 
-							<?php if ($infos) : ?>
-								<p class="etiquette"><?php echo esc_html($infos); ?></p>
-							<?php endif; ?>
 							<h3><?php echo esc_html($chantier['titre']); ?></h3>
 							<p><?php echo solier_texte_lignes($chantier['texte']); ?></p>
 						</article>

@@ -8,6 +8,9 @@
 <body <?php body_class(); ?>>
     <?php wp_body_open(); ?>
 
+    <!-- Lien d'évitement : permet au clavier de sauter directement au contenu -->
+    <a class="lien-evitement" href="#main-content"><?php esc_html_e('Aller au contenu', 'solier'); ?></a>
+
     <?php
     // Réglages du header (à modifier ici)
     $telephone_affiche = get_theme_mod('solier_telephone', '06 00 00 00 00');  // modifiable dans l'admin
@@ -25,7 +28,7 @@
                     <?php the_custom_logo(); ?>
                 <?php else : ?>
                     <a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo1.jpg'); ?>" width="800" height="553" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo.jpeg'); ?>" width="800" height="553" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
                     </a>
                 <?php endif; ?>
             </div>

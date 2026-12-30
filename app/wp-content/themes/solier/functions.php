@@ -52,6 +52,8 @@ function solier_enqueue_assets() {
     wp_enqueue_style('solier-style', get_stylesheet_uri(), array(), $version_style);
     wp_enqueue_style('solier-responsive', get_theme_file_uri('/asset/css/responsive.css'), array('solier-style'), $version_responsive);
 
+    wp_enqueue_style('solier-accessibilite', get_theme_file_uri('/asset/css/accessibilite.css'), array('solier-responsive'), filemtime(get_theme_file_path('/asset/css/accessibilite.css')));
+
     wp_enqueue_script(
         'solier-menu-burger',
         get_theme_file_uri('/asset/js/menu-burger.js'),
@@ -64,7 +66,7 @@ function solier_enqueue_assets() {
         'solier-accessibilite',
         get_theme_file_uri('/asset/js/accessibilite.js'),
         array(),
-        $theme_version,
+        filemtime(get_theme_file_path('/asset/js/accessibilite.js')),
         true
     );
 }

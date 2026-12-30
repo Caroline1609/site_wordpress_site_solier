@@ -28,7 +28,7 @@ $telephone         = preg_replace('/[^0-9+]/', '', $telephone_affiche);   // pou
 					<?php the_custom_logo(); ?>
 				<?php else : ?>
 					<a href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-						<img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo1.jpg'); ?>" width="800" height="553" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
+						<img src="<?php echo esc_url(get_template_directory_uri() . '/asset/img/logo.jpeg'); ?>" width="800" height="553" alt="<?php echo esc_attr(get_bloginfo('name')); ?>">
 					</a>
 				<?php endif; ?>
 			</div>
@@ -84,6 +84,10 @@ $telephone         = preg_replace('/[^0-9+]/', '', $telephone_affiche);   // pou
 			<div class="pied-bas-liens">
 				<?php if ($lien_mentions) : ?>
 					<a href="<?php echo esc_url($lien_mentions); ?>"><?php esc_html_e('Mentions légales', 'solier'); ?></a>
+				<?php endif; ?>
+
+				<?php if (get_privacy_policy_url()) : // page choisie dans Réglages > Confidentialité ?>
+					<a href="<?php echo esc_url(get_privacy_policy_url()); ?>"><?php esc_html_e('Politique de confidentialité', 'solier'); ?></a>
 				<?php endif; ?>
 
 				<!-- Accès à l'administration (le site n'est pas ouvert aux inscriptions :

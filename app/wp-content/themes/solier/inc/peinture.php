@@ -54,6 +54,14 @@ function solier_peinture_champs() {
 		$champs["carte{$n}_texte"] = array('type' => 'textarea', 'label' => "Carte $n : texte", 'defaut' => $carte[2]);
 	}
 
+	// --- Bloc photo à gauche + texte à droite (sous les prestations) ---
+	$champs['sec_bloc3']       = array('type' => 'section', 'label' => 'Bloc « Rendu & finitions » (sous les prestations)');
+	$champs['bloc3_image']     = array('type' => 'image', 'label' => 'Photo', 'aide' => 'Format conseillé : 16/9.');
+	$champs['bloc3_image_alt'] = array('type' => 'text', 'label' => 'Description de la photo', 'defaut' => 'Rendu de finition : murs, plafonds et boiseries');
+	$champs['bloc3_label']     = array('type' => 'text', 'label' => 'Petit titre', 'defaut' => 'Rendu & finitions');
+	$champs['bloc3_titre']     = array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Des finitions durables adaptées à chaque pièce');
+	$champs['bloc3_texte']     = array('type' => 'textarea', 'label' => 'Texte', 'defaut' => 'Salon, cage d’escalier ou boiseries laquées : nous soignons la qualité du rendu et vous accompagnons dans le choix des teintes.');
+
 	// --- Bloc du bas : appel à l'action ---
 	$champs['sec_cta']          = array('type' => 'section', 'label' => 'Bloc du bas « Appel à l\'action »');
 	$champs['cta_titre']        = array('type' => 'text', 'label' => 'Titre', 'defaut' => 'Un projet de peinture à chiffrer ?');

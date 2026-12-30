@@ -9,6 +9,7 @@ get_header();
 
 $bandeau_id  = solier_platrerie('bandeau_image');
 $bandeau_url = $bandeau_id ? wp_get_attachment_image_url($bandeau_id, 'full') : '';
+$photo_id = solier_platrerie('intro_image');
 ?>
 <main id="main-content" class="page-platrerie">
 
@@ -20,18 +21,29 @@ $bandeau_url = $bandeau_id ? wp_get_attachment_image_url($bandeau_id, 'full') : 
 	</section>
 
 	<section class="section">
-		<div class="conteneur">
+		<div class="conteneur duo">
+		<div class="duo-texte">
 			<p class="etiquette"><?php echo esc_html(solier_platrerie('intro_label')); ?></p>
 			<h2><?php echo esc_html(solier_platrerie('intro_titre')); ?></h2>
-			<div class="platrerie-texte"><?php echo solier_texte_paragraphes(solier_platrerie('intro_texte')); ?></div>
+			<?php echo solier_texte_paragraphes(solier_platrerie('intro_texte')); ?>
 
 			<div class="platrerie-boutons">
 				<?php foreach (array('bouton1' => 'bouton', 'bouton2' => 'bouton bouton-contour') as $cle => $classe) : ?>
 					<?php if (solier_platrerie($cle . '_texte')) : ?>
-						<a class="<?php echo esc_attr($classe); ?>" href="<?php echo esc_url(solier_platrerie($cle . '_lien')); ?>"><?php echo esc_html(solier_platrerie($cle . '_texte')); ?></a>
+						<a class="<?php echo esc_attr($classe); ?>" href="<?php echo esc_url(solier_platrerie($cle . '_lien')); ?>"><?php echo esc_html(solier_platrerie($cle . '_texte')); ?><?php if ($cle === 'bouton1') : ?> <span aria-hidden="true">→</span><?php endif; ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</div>
+		</div>
+
+		<!-- Photo à droite (cadre gris tant qu'aucune image n'est choisie) -->
+		<div class="duo-image">
+			<?php if ($photo_id) : ?>
+				<?php echo wp_get_attachment_image($photo_id, 'large'); ?>
+			<?php else : ?>
+				<div class="image-vide image-vide-grand" aria-hidden="true"></div>
+			<?php endif; ?>
+		</div>
 		</div>
 	</section>
 
