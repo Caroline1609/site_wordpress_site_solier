@@ -12,8 +12,20 @@ require_once get_theme_file_path('/inc/contact.php');
 require_once get_theme_file_path('/inc/entreprise.php');
 require_once get_theme_file_path('/inc/revetement-sol.php');
 require_once get_theme_file_path('/inc/peinture.php');
+require_once get_theme_file_path('/inc/platrerie.php');
+require_once get_theme_file_path('/inc/revetement-mural.php');
+require_once get_theme_file_path('/inc/chantiers.php');
+require_once get_theme_file_path('/inc/seo.php');   // référencement : données structurées
+require_once get_theme_file_path('/inc/login.php'); // page de connexion personnalisée
 
 function solier_setup() {
+    // Le titre de l'onglet (<title>) est géré par WordPress : indispensable pour le SEO.
+    // Sans cette ligne, le thème n'écrit AUCUNE balise <title> dans la page.
+    add_theme_support('title-tag');
+
+    // Balises HTML5 propres pour les formulaires de recherche, les commentaires, etc.
+    add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script'));
+
     // Logo modifiable dans l'admin (Apparence > Personnaliser > Identité du site)
     add_theme_support('custom-logo', array(
         'height'      => 70,
@@ -40,6 +52,8 @@ function solier_enqueue_assets() {
     wp_enqueue_style('solier-style', get_stylesheet_uri(), array(), $version_style);
     wp_enqueue_style('solier-responsive', get_theme_file_uri('/asset/css/responsive.css'), array('solier-style'), $version_responsive);
 
+    wp_enqueue_style('solier-accessibilite', get_theme_file_uri('/asset/css/accessibilite.css'), array('solier-responsive'), filemtime(get_theme_file_path('/asset/css/accessibilite.css')));
+
     wp_enqueue_script(
         'solier-menu-burger',
         get_theme_file_uri('/asset/js/menu-burger.js'),
@@ -52,7 +66,7 @@ function solier_enqueue_assets() {
         'solier-accessibilite',
         get_theme_file_uri('/asset/js/accessibilite.js'),
         array(),
-        $theme_version,
+        filemtime(get_theme_file_path('/asset/js/accessibilite.js')),
         true
     );
 }

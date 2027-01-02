@@ -19,19 +19,19 @@ $photo_alt = solier_entreprise('presentation_image_alt');
 <main id="main-content" class="page-entreprise">
 
 	<!-- Bandeau du haut -->
-	<section class="entreprise-bandeau"<?php if ($image_url) : ?> style="background-image: url('<?php echo esc_url($image_url); ?>');"<?php endif; ?>>
-		<div class="entreprise-bandeau-texte">
+	<section class="bandeau"<?php if ($image_url) : ?> style="background-image: url('<?php echo esc_url($image_url); ?>');"<?php endif; ?>>
+		<div class="bandeau-texte">
 			<h1><?php echo esc_html(solier_entreprise('bandeau_titre')); ?></h1>
 			<p><?php echo solier_texte_lignes(solier_entreprise('bandeau_texte')); ?></p>
 		</div>
 	</section>
 
 	<!-- Présentation : photo à gauche, texte et chiffres à droite -->
-	<section class="entreprise-presentation">
-		<div class="entreprise-presentation-contenu">
+	<section class="section">
+		<div class="conteneur duo">
 
 			<?php if ($photo_id) : ?>
-				<div class="entreprise-photo">
+				<div class="duo-image">
 					<?php
 					// alt = description saisie dans la metabox (sinon WordPress garde celle de la médiathèque)
 					$attributs = $photo_alt ? array('alt' => $photo_alt) : array();
@@ -40,7 +40,7 @@ $photo_alt = solier_entreprise('presentation_image_alt');
 				</div>
 			<?php endif; ?>
 
-			<div class="entreprise-presentation-texte">
+			<div class="duo-texte">
 				<h2><?php echo esc_html(solier_entreprise('presentation_titre')); ?></h2>
 				<?php echo solier_texte_paragraphes(solier_entreprise('presentation_texte')); ?>
 
@@ -64,14 +64,14 @@ $photo_alt = solier_entreprise('presentation_image_alt');
 	</section>
 
 	<!-- Méthode de travail : 3 étapes -->
-	<section class="entreprise-methode">
-		<div class="entreprise-methode-contenu">
-			<h2><?php echo esc_html(solier_entreprise('methode_titre')); ?></h2>
+	<section class="section section-grise">
+		<div class="conteneur">
+			<h2 class="titre-liste"><?php echo esc_html(solier_entreprise('methode_titre')); ?></h2>
 
-			<div class="entreprise-etapes">
+			<div class="cartes">
 				<?php for ($i = 1; $i <= 3; $i++) : ?>
-					<div class="entreprise-etape">
-						<p class="entreprise-etape-label"><?php echo esc_html(solier_entreprise("etape{$i}_label")); ?></p>
+					<div class="carte">
+						<p class="etiquette"><?php echo esc_html(solier_entreprise("etape{$i}_label")); ?></p>
 						<h3><?php echo esc_html(solier_entreprise("etape{$i}_titre")); ?></h3>
 						<p><?php echo solier_texte_lignes(solier_entreprise("etape{$i}_texte")); ?></p>
 					</div>

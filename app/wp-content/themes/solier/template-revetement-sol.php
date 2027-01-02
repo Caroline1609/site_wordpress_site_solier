@@ -19,8 +19,8 @@ $photo2_id  = solier_sol('bloc2_image');
 $photo2_alt = solier_sol('bloc2_image_alt');
 
 // Si la photo manque, le bloc passe en pleine largeur (classe en plus)
-$classe_bloc1 = $photo1_id ? '' : ' sol-bloc-sans-photo';
-$classe_bloc2 = $photo2_id ? '' : ' sol-bloc-sans-photo';
+$classe_bloc1 = $photo1_id ? '' : ' duo-sans-image';
+$classe_bloc2 = $photo2_id ? '' : ' duo-sans-image';
 
 // alt = description saisie dans la metabox (sinon WordPress garde celle de la médiathèque)
 $attributs1 = $photo1_alt ? array('alt' => $photo1_alt) : array();
@@ -31,19 +31,19 @@ $cta_texte_bouton = solier_sol('cta_bouton_texte');
 <main id="main-content" class="page-sol">
 
 	<!-- Bandeau du haut -->
-	<section class="sol-bandeau"<?php if ($bandeau_url) : ?> style="background-image: url('<?php echo esc_url($bandeau_url); ?>');"<?php endif; ?>>
-		<div class="sol-bandeau-texte">
+	<section class="bandeau"<?php if ($bandeau_url) : ?> style="background-image: url('<?php echo esc_url($bandeau_url); ?>');"<?php endif; ?>>
+		<div class="bandeau-texte">
 			<h1><?php echo esc_html(solier_sol('bandeau_titre')); ?></h1>
 			<p><?php echo solier_texte_lignes(solier_sol('bandeau_texte')); ?></p>
 		</div>
 	</section>
 
 	<!-- Bloc 1 : texte et puces à gauche, photo à droite -->
-	<section class="sol-bloc<?php echo esc_attr($classe_bloc1); ?>">
-		<div class="sol-bloc-contenu">
+	<section class="section">
+		<div class="conteneur duo<?php echo esc_attr($classe_bloc1); ?>">
 
-			<div class="sol-bloc-texte">
-				<p class="sol-label"><?php echo esc_html(solier_sol('bloc1_label')); ?></p>
+			<div class="duo-texte">
+				<p class="etiquette"><?php echo esc_html(solier_sol('bloc1_label')); ?></p>
 				<h2><?php echo esc_html(solier_sol('bloc1_titre')); ?></h2>
 				<?php echo solier_texte_paragraphes(solier_sol('bloc1_texte')); ?>
 
@@ -58,7 +58,7 @@ $cta_texte_bouton = solier_sol('cta_bouton_texte');
 			</div>
 
 			<?php if ($photo1_id) : ?>
-				<div class="sol-photo">
+				<div class="duo-image">
 					<?php echo wp_get_attachment_image($photo1_id, 'large', false, $attributs1); ?>
 				</div>
 			<?php endif; ?>
@@ -66,21 +66,21 @@ $cta_texte_bouton = solier_sol('cta_bouton_texte');
 	</section>
 
 	<!-- Bloc 2 : photo à gauche, texte et cartes à droite (fond gris) -->
-	<section class="sol-bloc sol-bloc-gris sol-bloc-inverse<?php echo esc_attr($classe_bloc2); ?>">
-		<div class="sol-bloc-contenu">
+	<section class="section section-grise">
+		<div class="conteneur duo<?php echo esc_attr($classe_bloc2); ?>">
 
 			<?php if ($photo2_id) : ?>
-				<div class="sol-photo">
+				<div class="duo-image">
 					<?php echo wp_get_attachment_image($photo2_id, 'large', false, $attributs2); ?>
 				</div>
 			<?php endif; ?>
 
-			<div class="sol-bloc-texte">
-				<p class="sol-label"><?php echo esc_html(solier_sol('bloc2_label')); ?></p>
+			<div class="duo-texte">
+				<p class="etiquette"><?php echo esc_html(solier_sol('bloc2_label')); ?></p>
 				<h2><?php echo esc_html(solier_sol('bloc2_titre')); ?></h2>
 				<?php echo solier_texte_paragraphes(solier_sol('bloc2_texte')); ?>
 
-				<div class="sol-cartes">
+				<div class="cartes">
 					<?php for ($i = 1; $i <= 2; $i++) : ?>
 						<?php
 						$carte_titre = solier_sol("carte{$i}_titre");
@@ -89,7 +89,7 @@ $cta_texte_bouton = solier_sol('cta_bouton_texte');
 							continue;   // carte vide : on ne l'affiche pas
 						}
 						?>
-						<div class="sol-carte">
+						<div class="carte">
 							<h3><?php echo esc_html($carte_titre); ?></h3>
 							<p><?php echo solier_texte_lignes($carte_texte); ?></p>
 						</div>
@@ -100,14 +100,14 @@ $cta_texte_bouton = solier_sol('cta_bouton_texte');
 	</section>
 
 	<!-- Bloc du bas : appel à l'action -->
-	<section class="sol-cta">
-		<div class="sol-cta-contenu">
-			<div class="sol-cta-texte">
+	<section class="section">
+		<div class="conteneur cta">
+			<div class="cta-texte">
 				<h2><?php echo esc_html(solier_sol('cta_titre')); ?></h2>
 				<p><?php echo esc_html(solier_sol('cta_texte')); ?></p>
 			</div>
 			<?php if ($cta_texte_bouton) : ?>
-				<a class="sol-bouton" href="<?php echo esc_url(solier_sol('cta_bouton_lien')); ?>">
+				<a class="bouton" href="<?php echo esc_url(solier_sol('cta_bouton_lien')); ?>">
 					<?php echo esc_html($cta_texte_bouton); ?> <span aria-hidden="true">→</span>
 				</a>
 			<?php endif; ?>
